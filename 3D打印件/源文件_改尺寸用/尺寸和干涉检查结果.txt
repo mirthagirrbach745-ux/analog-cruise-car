@@ -1,0 +1,37 @@
+== parts (print orientation) ==
+01_rear_drive_module         40.0 x   33.5 x  25.6 mm  solid   9.70 cm3  ~  9.6 g  OK
+02_trim_push_block           12.0 x   15.5 x  11.0 mm  solid   1.89 cm3  ~  2.0 g  OK
+03_load_tray                 66.0 x   64.0 x  14.0 mm  solid  14.46 cm3  ~ 13.4 g  OK
+04_caster_shim_1mm_x2        44.0 x   37.0 x   1.0 mm  solid   1.26 cm3  ~  1.6 g  OK
+05_caster_shim_2mm_x2        44.0 x   37.0 x   2.0 mm  solid   2.53 cm3  ~  3.1 g  OK
+06_chassis_rear_half        160.0 x  110.0 x   9.0 mm  solid  67.04 cm3  ~ 49.9 g  OK
+07_chassis_front_half       160.0 x  110.0 x   9.0 mm  solid  72.50 cm3  ~ 53.9 g  OK
+08_chassis_splice_plate      60.0 x  100.0 x   5.5 mm  solid  17.90 cm3  ~ 16.6 g  OK
+09_perfboard_frame          102.0 x   77.0 x   7.6 mm  solid  14.26 cm3  ~ 13.3 g  OK
+10_perfboard_clips_x4        24.0 x   18.0 x   2.0 mm  solid   0.40 cm3  ~  0.5 g  OK
+printed parts total ~164 g (PLA)
+
+== interference check: 1081 pairs, 0 issues ==
+none
+
+== key clearances (mm) ==
+wheel_43               <-> 06_chassis_rear_half         3.00
+wheel_45               <-> 06_chassis_rear_half         3.00
+wheel_43               <-> 02_trim_push_block           3.00
+wheel_45               <-> 02_trim_push_block           3.00
+wheel_43               <-> 01_rear_drive_module         1.00
+encoder                <-> 01_rear_drive_module         0.50
+encoder                <-> nut_pivot_below              1.80
+encoder                <-> nut_slot_below_-2            1.80
+encoder                <-> nut_slot_below_+2            1.80
+battery_box            <-> 09_perfboard_frame           2.50
+battery_box            <-> 06_chassis_rear_half         0.00
+switch_body            <-> 02_trim_push_block           2.06
+switch_top             <-> battery_box                 32.50
+board_parts_top        <-> 10_clip_0                    0.50
+board_solder_bottom    <-> 09_perfboard_frame           1.50
+03_load_tray           <-> 09_perfboard_frame           4.00
+03_load_tray           <-> caster_nuts_+1               4.80
+nut_splice_0           <-> 09_perfboard_frame           3.30
+nut_splice_0           <-> battery_box                 15.47
+push_screw_nut         <-> switch_body                  6.55

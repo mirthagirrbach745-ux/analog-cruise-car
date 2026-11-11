@@ -1,0 +1,459 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>控制板接线图</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+/* 布局：和搭建手册同一套二号机配色。上：读图说明；中：洞洞板（正面/反面切换）+ 元件/网络列表；下：焊接清单、上电检查。单一深色主题 */
+:root{
+  --bg:#0B0A0C; --panel:#141215; --panel-2:#1D191C; --ink:#F3EEE8; --muted:#A39A94; --line:#3B2B2D; --grid:#211819;
+  --red:#E3241B; --red-soft:rgba(227,36,27,.17); --accent:#FF7A1A; --accent-soft:rgba(255,122,26,.14); --on-accent:#160A03;
+  --green:#A6FF3D; --board:#16201A; --board-edge:#2C3A30; --pad:#7A6440; --hole:#050505;
+  --f-title:"Noto Serif SC","Songti SC","SimSun",serif; --f-hud:"Barlow Condensed","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --c:linear-gradient(var(--accent),var(--accent));
+  --frame:var(--c) top left/14px 2px no-repeat,var(--c) top left/2px 14px no-repeat,var(--c) top right/14px 2px no-repeat,var(--c) top right/2px 14px no-repeat,var(--c) bottom left/14px 2px no-repeat,var(--c) bottom left/2px 14px no-repeat,var(--c) bottom right/14px 2px no-repeat,var(--c) bottom right/2px 14px no-repeat;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(1000px 480px at 88% -8%,rgba(227,36,27,.12),transparent 62%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-family:var(--f-title);font-weight:900;font-size:clamp(34px,5.4vw,60px);letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-family:var(--f-title);font-weight:900;font-size:clamp(24px,3.2vw,34px)}
+h3{font-family:var(--f-hud);font-weight:700;font-size:18px;letter-spacing:.04em}
+p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-hud);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+header{display:flex;flex-direction:column;gap:12px;padding-top:14px;position:relative}
+header::before{content:"";position:absolute;left:0;top:0;width:min(300px,70%);height:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,transparent 9px 18px)}
+.lede{max-width:72ch;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);padding:6px 12px;display:flex;gap:8px;align-items:baseline}
+.chip b{font:700 22px var(--f-hud)}
+.chip span{font-size:13px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.how div{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:14px;color:var(--muted)}
+.how b{display:block;color:var(--ink);font:700 16px var(--f-hud);letter-spacing:.04em}
+
+/* 看板区 */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:1000px){.bench{grid-template-columns:minmax(0,1fr)}}
+.viewer,.side,.box{background:var(--frame),var(--panel);border:1px solid var(--line)}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--line);align-items:center}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 14.5px var(--f-hud);letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.toolbar .note{font-size:13px;color:var(--muted);margin-left:auto}
+.stage{overflow:auto;max-height:78vh;background:#070707;position:relative}
+#board{display:block}
+.tip{position:fixed;z-index:20;pointer-events:none;background:rgba(11,10,12,.95);border:1px solid var(--accent);padding:6px 10px;font-size:13px;max-width:280px}
+.tip b{font-family:var(--f-mono);color:var(--accent)}
+.side{display:flex;flex-direction:column;min-width:0;max-height:calc(78vh + 54px)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:11px 8px 9px;font:900 17px var(--f-title);letter-spacing:.06em;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.card{padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px;min-height:96px}
+.card h3{font-family:var(--f-title);font-weight:900;font-size:19px;margin-bottom:4px}
+.card .k{font:600 11px var(--f-hud);letter-spacing:.24em;color:var(--accent)}
+.list{overflow:auto;padding:6px}
+.item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-left:2px solid transparent;background:none;padding:6px 8px;font-size:13.5px}
+.item:hover{background:var(--red-soft)}
+.item[aria-pressed="true"]{border-left-color:var(--accent);background:var(--accent-soft)}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.7)}
+.item small{color:var(--muted);font-family:var(--f-mono);font-size:12px}
+
+/* 清单区 */
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;position:relative;padding-top:18px}
+.sec-head::before{content:"";position:absolute;left:0;top:0;width:min(260px,70%);height:6px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,transparent 9px 18px)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{border:1px solid var(--line);background:var(--panel);padding:10px 14px 10px 56px;position:relative}
+.steps li::before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;left:12px;top:10px;width:32px;height:28px;display:grid;place-items:center;font:700 14px var(--f-hud);background:var(--red);color:#fff;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.steps b{font:700 16px var(--f-hud);letter-spacing:.04em}
+.steps p{font-size:14px;color:var(--muted)}
+.nets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.net{border:1px solid var(--line);background:var(--panel);padding:10px 12px}
+.net header{flex-direction:row;align-items:center;gap:8px;padding:0}
+.net header::before{display:none}
+.net h3{font-size:17px}
+.net .who{font-size:12.5px;color:var(--muted);margin:4px 0 6px}
+.net label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:2px 0;cursor:pointer}
+.net label.done{color:var(--muted);text-decoration:line-through}
+.net input{accent-color:var(--accent);margin-top:4px}
+.net .seg-tag{font:600 11px var(--f-hud);letter-spacing:.12em;color:var(--accent);margin-right:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font:600 12px var(--f-hud);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.tbl td.mono{white-space:nowrap}
+.scroll-x{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{padding:14px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.stack{display:grid;gap:14px}
+#bom td:nth-child(1),#bom td:nth-child(2),#bom th{white-space:nowrap}
+#tps td:nth-child(1),#tps th{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.box h3{margin-bottom:8px}
+.box ul,.box ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:5px}
+.warn{border:1px solid var(--red);border-left:4px solid var(--red);background:var(--red-soft);padding:10px 14px;font-size:14px}
+.warn b{color:var(--red)}
+.print-only{display:none}
+.board-print h3{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:A4;margin:11mm}
+  :root{--bg:#fff;--panel:#fff;--panel-2:#fff;--ink:#111;--muted:#444;--line:#bbb;--grid:#eee;--red:#B3140C;--red-soft:#FCEDEC;--accent:#B34700;--accent-soft:#fff;--frame:linear-gradient(#fff,#fff);color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important}
+  body{font-size:12.5px;padding:0}
+  .wrap{gap:16px;max-width:none}
+  .screen-only,.tip{display:none!important}
+  .print-only{display:block}
+  .board-print{break-before:page;break-inside:avoid}
+  .net,.steps li,tr,.box,.warn,.how div{break-inside:avoid}
+  .nets{display:block;columns:3;column-gap:6px}
+  .net{margin-bottom:6px}
+  .net{padding:6px 8px}.net label{font-size:11.5px}.net .who{font-size:10.5px}
+  .tbl{font-size:11.5px}.tbl th,.tbl td{padding:4px 6px}
+  h1{font-size:30px}h2{font-size:21px}
+  .sec-head{margin-bottom:8px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Perfboard · 7×9 cm 洞洞板 · 30×24 孔</span>
+    <h1>控制板<em>接线图</em></h1>
+    <p class="lede">定宽脉冲测速、低通滤波、PI 调速、MOS 管驱动都在这一块板上。每个孔都有坐标（行字母 + 列号，比如 K15），元件放哪个孔、底面哪两个孔之间连锡、顶面哪里飞跳线，都画在下面。<span class="screen-only">点任意一个元件或网络就会单独高亮。</span></p>
+    <div class="chips" id="chips"></div>
+    <div class="how">
+      <div><b>先认方向</b>正面（插元件那面）朝上、长边横放，左上角那个孔就是 A1。往右列号变大，往下行字母往后排。</div>
+      <div><b>反面图已经镜像</b>反面图是把板子像翻书一样左右翻过来看到的样子：行不变，列号变成从右往左数，孔名不变。照着它焊底面。</div>
+      <div><b>颜色 = 网络</b>同一种颜色的线和焊盘是连在一起的；不同颜色绝对不能碰到一起。</div>
+      <div><b>底面走线怎么焊</b>相邻两个孔之间用焊锡桥接，或者铺一段镀锡线（剪下的电阻脚就行），沿着图上的线走。</div>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-brief">
+    <div class="sec-head"><span class="eyebrow">Read first</span><h2 id="h-brief">给焊接同学：先看这里</h2></div>
+    <div class="stack">
+      <div class="warn"><b>规则限制：</b>比赛不许用单片机、电机驱动芯片和专用模块，所以这块板只有运放、三极管、MOS 管和阻容。请不要换成任何模块或芯片。元件值不要随意改，没有的阻值按下面"可以替代"处理。</div>
+      <div class="cols">
+        <div class="box"><h3>这块板做什么</h3>
+          <ul>
+            <li>编码器每来一个脉冲，Q2、Q3 就输出一个固定宽度（约 165 µs）的脉冲。</li>
+            <li>脉冲经 LM358 的 B 组滤成直流电压 FB，它和车速成正比。</li>
+            <li>LM358 的 A 组把 FB 和设定值 SET 比较，做 PI 调节，输出去推 MOS 管 Q5，控制电机电流。</li>
+            <li>JP1 跳线帽选两档速度，RV1 调 0.5 m/s，RV2 调 1 m/s，RV3 调稳定性。</li>
+          </ul></div>
+        <div class="box"><h3>板外怎么接</h3>
+          <ul>
+            <li><b>电池 → J1</b>：电池盒红线先串自恢复保险丝，再串拨动开关，接 J1 的 +（C2 孔）；黑线接 J1 的 −（D2 孔）。<b>接反会烧元件</b>，通电前用万用表确认。</li>
+            <li><b>电机 → J2</b>：编码器小板上的 M1、M2（电机两根线）接 J2 两针。车往后跑就把这两根对调。</li>
+            <li><b>编码器 → J3</b>：按编码器小板上的字接：GND→GND，VCC（3.3–5 V）→VCC，A 相（C1）→A，B 相（C2）插在 B 位（板上不连）。</li>
+            <li>电机两个接线片之间并一个 104 独石电容，减小电刷干扰。</li>
+          </ul></div>
+        <div class="box"><h3>最容易装反的 9 处</h3>
+          <ul>
+            <li><b>U1 LM358</b>：先焊 IC 座，缺口朝左（第 1 列方向），1 脚在左下角 S10。</li>
+            <li><b>Q5 IRLZ44N</b>：金属背板朝板子上边（A 行），<b>要装散热片</b>。图上虚线框是给散热片留的位置。金属背板和散热片都与漏极相通，不能碰到别的元件脚、焊点或地线。</li>
+            <li><b>Q1</b>：平面朝板子上边（A 行）。<b>Q2、Q3</b>：平面朝左。</li>
+            <li><b>D1 稳压管</b>：黑环在右（F23）。<b>D2</b>：黑环在左（M8）。<b>D4</b>：色环在上（A21）。</li>
+            <li><b>C1、C2 电解电容</b>：长脚是 +，C1 的 + 在 C4，C2 的 + 在 E28。</li>
+            <li><b>LED1</b>：长脚在上（E8）。</li>
+            <li><b>RV1、RV2、RV3（3296W）</b>：标准件三只脚是直列的，间距 2.54 mm，中间是滑动端，插图上实心的三个孔。<b>先拿实物对一下孔</b>：如果你买到的中间脚是错开一格的，中间脚改插旁边虚线圈的备用孔（已经连到同一个网络）。不要硬插。</li>
+          </ul></div>
+        <div class="box"><h3>可以替代、可以变通</h3>
+          <ul>
+            <li>470 Ω 没有就用 510 Ω；2.2 k 没有就用 2 k；47 k 没有就用 51 k（R6、R7、R8 三个用同一种）。</li>
+            <li>跨 3 格的电阻平放刚好；放不下可以立着装（一只脚弯下来）。</li>
+            <li>1 µF、220 nF 薄膜电容比较厚，位置已留够；要是买到的更厚，可以稍微斜着装。</li>
+            <li>测试点 TP1–TP7 各焊一根单排针，方便夹表笔。</li>
+            <li>洞洞板如果比 30×24 孔多（比如 31×26），从左上角数起，多出来的孔空着。</li>
+            <li>C7、C8、C12、C6 用薄膜电容（CBB），只有 C3 用独石电容。</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="print-only" aria-label="板图">
+    <div class="board-print"><h3>正面图（插元件这一面，A1 在左上角）· 粗弧线是顶面跳线</h3><div id="print-top"></div></div>
+    <div class="board-print"><h3>反面图（焊接面，已左右镜像，A1 在右上角）· 彩色粗线是要连的线，同色相连、异色不能碰</h3><div id="print-bottom"></div></div>
+  </section>
+
+  <section class="screen-only" aria-labelledby="h-board">
+    <div class="sec-head"><span class="eyebrow">Board view</span><h2 id="h-board">洞洞板</h2></div>
+    <div class="bench">
+      <div class="viewer">
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="看哪一面">
+            <button type="button" data-side="top" aria-pressed="true">正面 · 元件</button>
+            <button type="button" data-side="bottom" aria-pressed="false">反面 · 焊接（镜像）</button>
+            <button type="button" data-side="xray" aria-pressed="false">透视</button>
+          </div>
+          <div class="seg" role="group" aria-label="缩放">
+            <button type="button" id="zoom-out" aria-label="缩小">−</button>
+            <button type="button" id="zoom-in" aria-label="放大">＋</button>
+          </div>
+          <span class="note" id="side-note"></span>
+        </div>
+        <div class="stage" id="stage"><svg id="board" role="img" aria-label="洞洞板布局"></svg></div>
+      </div>
+      <div class="side">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-parts" aria-selected="true">元件</button>
+          <button type="button" role="tab" id="tab-nets" aria-selected="false">网络</button>
+        </div>
+        <div class="card" id="card"><span class="k">SELECT</span><h3>点一下看详情</h3><p class="muted">点板上的元件、焊盘，或者下面列表里的条目。再点一次取消高亮。</p></div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-steps">
+    <div class="sec-head"><span class="eyebrow">Build order</span><h2 id="h-steps">焊接顺序</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section aria-labelledby="h-wire">
+    <div class="sec-head"><span class="eyebrow">Wiring checklist</span><h2 id="h-wire">逐条接线清单</h2>
+      <p class="muted">按网络分组，每一条是一段直线。"拉锡"是相邻两孔用焊锡连，"铺线"是用裸铜线贴着焊盘走、每个孔点一下锡，"跳线"是正面的带皮导线。焊完一条打一个勾。<span class="screen-only">进度会记在这台电脑的浏览器里。</span></p></div>
+    <div class="nets" id="nets"></div>
+  </section>
+
+  <section aria-labelledby="h-test">
+    <div class="sec-head"><span class="eyebrow">Power-on check</span><h2 id="h-test">上电检查和测试点</h2></div>
+    <div class="stack">
+      <div class="box scroll-x"><table class="tbl" id="tps"></table></div>
+      <div class="box scroll-x"><table class="tbl" id="bom"></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tune">
+    <div class="sec-head"><span class="eyebrow">Tuning</span><h2 id="h-tune">调试和标定</h2></div>
+    <ol class="steps">
+      <li><b>通电前</b><p>万用表蜂鸣档：J1 的 + 和 − 之间不能通；A 行（电池正极）、N 行（5 V）、G 行（地）三条母线两两不通。</p></li>
+      <li><b>不插 LM358 通电</b><p>电源灯亮；TP2 对 TP1 是 4.5–5.1 V；用手转车轮，TP3 在 0 V 和 5 V 之间跳。不对就断电检查。</p></li>
+      <li><b>断电，插上 LM358，把车架空</b><p>跳线帽插 V1（下面两针）。<b>跳线帽必须一直插着，不能空着通电</b>，否则设定值会慢慢飘高，电机越转越快。</p></li>
+      <li><b>先把设定值调低</b><p>通电，量 TP6。拧 RV1，让 TP6 在 0.3 V 左右，轮子应该慢慢转起来并且转速稳定。再把跳线帽换到 V2，拧 RV2 让 TP6 在 0.6 V 左右。</p></li>
+      <li><b>调稳定性（RV3）</b><p>先拧到中间位置。如果轮速有规律地忽快忽慢，就往一个方向拧 5 圈再看：变好就继续，变差就反向拧。用手轻轻捏一下轮子再松开，转速应该很快回到原来的值，不来回摆。</p></li>
+      <li><b>测 Q5 的发热</b><p>装好散热片，让车带 200 g 载重、用 0.5 m/s 那档跑（这一档 Q5 上的压降最大）。量电机电流 I 和 Q5 的 D–S 压降 V，功耗 = V × I。跑几分钟后摸一下散热片：烫手就换更大的散热片。不装散热片时每 1 W 大约升温 60 °C。</p></li>
+      <li><b>标定速度</b><p>万用表 Hz 档量 TP3 的频率（只量 A 相这一路，不是 AB 两相合起来的计数）。目标频率 = 车速 ÷（3.1416 × 轮子直径）× 减速比 × 电机轴每转一圈 A 相的脉冲数。<b>下面的数字有前提</b>：减速比 30、每圈 7 个脉冲、轮径 43 mm 时，0.5 m/s 约 777 Hz，1 m/s 约 1555 Hz。这三个前提有一个不符，数字就不对，所以它们只用来做初调。最终以地上跑 5 m 的计时为准：按"实测时间 ÷ 目标时间"的比例修正频率，再跑再修。</p></li>
+      <li><b>锁定</b><p>调好后记下两档的频率，在三个电位器的螺丝上点一滴指甲油。每次比赛前把电池充满，再量一次频率确认没变。</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <div class="sec-head"><span class="eyebrow">Troubleshooting</span><h2 id="h-fix">出问题怎么查</h2></div>
+    <div class="box scroll-x"><table class="tbl">
+      <tr><th>现象</th><th>先查什么</th></tr>
+      <tr><td>电源灯不亮</td><td>开关、保险丝、电池方向；J1 两个焊点；LED1 是否装反。</td></tr>
+      <tr><td>TP2 没有 5 V 或很低</td><td>D1 是否装反（装反时 TP2 只有约 0.1 V）；Q1 方向；R1 是否虚焊。</td></tr>
+      <tr><td>一通电电机就全速转，调 RV1、RV2 没反应</td><td>TP3 有没有方波（没有：编码器线接错或 VCC 没接）；TP4 有没有脉冲（没有：查 Q2、Q3、D2 方向和 C12）；TP5 是否随转速变化。反馈断了，电机就会全速。</td></tr>
+      <tr><td>电机完全不转</td><td>TP6 是否为 0（跳线帽没插或电位器在最低）；TP7 是否能升到 2 V 以上；Q5 方向；J2 是否接好；D4 是否装反（装反会短路电池，保险丝发烫）。</td></tr>
+      <tr><td>转速忽快忽慢</td><td>调 RV3；检查 C10、C8、C7 是否焊牢；编码器线离电机线远一点，电机上并 104 电容。</td></tr>
+      <tr><td>1 m/s 那档速度上不去，TP7 顶在最高值不动</td><td>TP7 顶到头只说明调节器已经输出到上限，原因要再量两处。Q5 的 D–S 压降小于 0.3 V：MOS 管已经全开，是电池电量低（两节低于 7.4 V 就充电）或轮子、齿轮卡滞。D–S 压降还很大：是栅极电压不够（LM358 最高只能输出到约 3.2–3.5 V），检查 TP2 是否偏低、Q5 是否是 IRLZ44N（不是 IRFZ44N）。</td></tr>
+      <tr><td>Q5 很烫</td><td>这是线性调速，Q5 正常行驶也会发热，低速档更明显。先确认散热片装好；再量功耗（D–S 压降 × 电流），超过约 1.5 W 就换大一点的散热片。电流明显超过 0.5 A 时，再查电机是否卡住或电机线短路。</td></tr>
+    </table></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<script>window.LAYOUT={"W":30,"H":24,"rows":"ABCDEFGHIJKLMNOPQRSTUVWX","rails":[["VBAT",1,1,30,1],["GND",1,7,27,7],["GND",1,24,30,24],["GND",1,7,1,24],["V5",29,3,29,14],["V5",3,14,29,14]],"zones":[{"name":"Q5 散热片","owner":"Q5","x0":12.1,"x1":19.9,"y0":0.1,"y1":3.95}],"parts":[{"ref":"J1","kind":"PAD2","val":"电池","pins":[{"p":"+","c":2,"r":3,"n":"VBAT"},{"p":"-","c":2,"r":4,"n":"GND"}],"body":[[2,3],[2,4]]},{"ref":"C1","kind":"CE","val":"470µF 16V","pins":[{"p":"+","c":4,"r":3,"n":"VBAT"},{"p":"-","c":4,"r":5,"n":"GND"}],"body":[[3,3],[3,4],[3,5],[4,3],[4,4],[4,5],[5,3],[5,4],[5,5]],"rad":1.6},{"ref":"R20","kind":"R","val":"4.7k","pins":[{"p":"1","c":7,"r":2,"n":"VBAT"},{"p":"2","c":7,"r":5,"n":"LEDA"}],"body":[[7,2],[7,3],[7,4],[7,5]]},{"ref":"LED1","kind":"LED","val":"红色 3mm","pins":[{"p":"A","c":8,"r":5,"n":"LEDA"},{"p":"K","c":8,"r":6,"n":"GND"}],"body":[[8,5],[8,6]]},{"ref":"TP1","kind":"TP","val":"GND","pins":[{"p":"1","c":6,"r":6,"n":"GND"}],"body":[[6,6]]},{"ref":"J2","kind":"HDR","val":"电机","pins":[{"p":"M+","c":9,"r":1,"n":"VBAT"},{"p":"M-","c":9,"r":2,"n":"MOTN"}],"body":[[9,1],[9,2]]},{"ref":"R14","kind":"R","val":"1k","pins":[{"p":"1","c":11,"r":2,"n":"OUT"},{"p":"2","c":11,"r":5,"n":"GATE"}],"body":[[11,2],[11,3],[11,4],[11,5]]},{"ref":"R15","kind":"R","val":"100k","pins":[{"p":"1","c":14,"r":6,"n":"GATE"},{"p":"2","c":10,"r":6,"n":"GND"}],"body":[[14,6],[13,6],[12,6],[11,6],[10,6]]},{"ref":"Q5","kind":"TO220","val":"IRLZ44N","pins":[{"p":"G","c":15,"r":5,"n":"GATE"},{"p":"D","c":16,"r":5,"n":"MOTN"},{"p":"S","c":17,"r":5,"n":"GND"}],"body":[[15,5],[16,5],[17,5]],"dir":[0,-1]},{"ref":"D4","kind":"D","val":"1N5819","pins":[{"p":"A","c":21,"r":4,"n":"MOTN"},{"p":"K","c":21,"r":1,"n":"VBAT"}],"body":[[21,4],[21,3],[21,2],[21,1]]},{"ref":"R1","kind":"R","val":"470","pins":[{"p":"1","c":23,"r":2,"n":"VBAT"},{"p":"2","c":23,"r":5,"n":"ZEN"}],"body":[[23,2],[23,3],[23,4],[23,5]]},{"ref":"D1","kind":"D","val":"1N4734A","pins":[{"p":"A","c":19,"r":6,"n":"GND"},{"p":"K","c":23,"r":6,"n":"ZEN"}],"body":[[19,6],[20,6],[21,6],[22,6],[23,6]]},{"ref":"Q1","kind":"TO92","val":"S8050","pins":[{"p":"C","c":25,"r":3,"n":"VBAT"},{"p":"B","c":26,"r":3,"n":"ZEN"},{"p":"E","c":27,"r":3,"n":"V5"}],"body":[[25,3],[25,4],[26,3],[26,4],[27,3],[27,4]],"dir":[0,-1]},{"ref":"C2","kind":"CE","val":"100µF 16V","pins":[{"p":"+","c":28,"r":5,"n":"V5"},{"p":"-","c":28,"r":6,"n":"GND"}],"body":[[27,5],[27,6],[28,5],[28,6]],"rad":1.3},{"ref":"TP2","kind":"TP","val":"V5","pins":[{"p":"1","c":28,"r":3,"n":"V5"}],"body":[[28,3]]},{"ref":"J3","kind":"HDR","val":"编码器","pins":[{"p":"GND","c":3,"r":10,"n":"GND"},{"p":"A","c":3,"r":11,"n":"ENC"},{"p":"B","c":3,"r":12,"n":"NC"},{"p":"VCC","c":3,"r":13,"n":"V5"}],"body":[[3,10],[3,11],[3,12],[3,13]]},{"ref":"R3","kind":"R","val":"10k","pins":[{"p":"1","c":5,"r":14,"n":"V5"},{"p":"2","c":5,"r":11,"n":"ENC"}],"body":[[5,14],[5,13],[5,12],[5,11]]},{"ref":"TP3","kind":"TP","val":"ENC","pins":[{"p":"1","c":4,"r":12,"n":"ENC"}],"body":[[4,12]]},{"ref":"C6","kind":"C","val":"4.7nF","pins":[{"p":"1","c":6,"r":11,"n":"ENC"},{"p":"2","c":8,"r":11,"n":"TRIG"}],"body":[[6,11],[7,11],[8,11]]},{"ref":"R17","kind":"R","val":"10k","pins":[{"p":"1","c":9,"r":11,"n":"TRIG"},{"p":"2","c":9,"r":8,"n":"GND"}],"body":[[9,11],[9,10],[9,9],[9,8]]},{"ref":"D2","kind":"D","val":"1N4148","pins":[{"p":"A","c":11,"r":13,"n":"Q3B"},{"p":"K","c":8,"r":13,"n":"TRIG"}],"body":[[11,13],[10,13],[9,13],[8,13]]},{"ref":"Q3","kind":"TO92","val":"S8050","pins":[{"p":"E","c":13,"r":8,"n":"GND"},{"p":"B","c":13,"r":9,"n":"Q3B"},{"p":"C","c":13,"r":10,"n":"PULSE"}],"body":[[13,8],[13,9],[13,10]],"dir":[-1,0]},{"ref":"R18","kind":"R","val":"10k","pins":[{"p":"1","c":12,"r":14,"n":"V5"},{"p":"2","c":12,"r":11,"n":"Q3B"}],"body":[[12,14],[12,13],[12,12],[12,11]]},{"ref":"R19","kind":"R","val":"2.2k","pins":[{"p":"1","c":14,"r":14,"n":"V5"},{"p":"2","c":14,"r":11,"n":"PULSE"}],"body":[[14,14],[14,13],[14,12],[14,11]]},{"ref":"TP4","kind":"TP","val":"PUL","pins":[{"p":"1","c":15,"r":10,"n":"PULSE"}],"body":[[15,10]]},{"ref":"R5","kind":"R","val":"10k","pins":[{"p":"1","c":14,"r":8,"n":"PULSE"},{"p":"2","c":18,"r":8,"n":"Q2B"}],"body":[[14,8],[15,8],[16,8],[17,8],[18,8]]},{"ref":"Q2","kind":"TO92","val":"S8050","pins":[{"p":"E","c":19,"r":8,"n":"GND"},{"p":"B","c":19,"r":9,"n":"Q2B"},{"p":"C","c":19,"r":10,"n":"Q2C"}],"body":[[19,8],[19,9],[19,10]],"dir":[-1,0]},{"ref":"R4","kind":"R","val":"1k","pins":[{"p":"1","c":19,"r":14,"n":"V5"},{"p":"2","c":19,"r":11,"n":"Q2C"}],"body":[[19,14],[19,13],[19,12],[19,11]]},{"ref":"R6","kind":"R","val":"47k","pins":[{"p":"1","c":20,"r":9,"n":"Q2B"},{"p":"2","c":23,"r":9,"n":"GND"}],"body":[[20,9],[21,9],[22,9],[23,9]]},{"ref":"C12","kind":"C","val":"22nF","pins":[{"p":"1","c":17,"r":12,"n":"Q2C"},{"p":"2","c":15,"r":12,"n":"Q3B"}],"body":[[17,12],[16,12],[15,12]]},{"ref":"C3","kind":"C","val":"100nF 独石","pins":[{"p":"1","c":28,"r":10,"n":"V5"},{"p":"2","c":28,"r":8,"n":"GND"}],"body":[[28,10],[28,9],[28,8]],"mono":true},{"ref":"U1","kind":"DIP8","val":"LM358","pins":[{"p":"1","c":10,"r":19,"n":"OUT"},{"p":"2","c":11,"r":19,"n":"INV"},{"p":"3","c":12,"r":19,"n":"SET"},{"p":"4","c":13,"r":19,"n":"GND"},{"p":"5","c":13,"r":16,"n":"SK2"},{"p":"6","c":12,"r":16,"n":"FB"},{"p":"7","c":11,"r":16,"n":"FB"},{"p":"8","c":10,"r":16,"n":"V5"}],"body":[[10,16],[10,17],[10,18],[10,19],[11,16],[11,17],[11,18],[11,19],[12,16],[12,17],[12,18],[12,19],[13,16],[13,17],[13,18],[13,19]]},{"ref":"RV3","kind":"POT","val":"100k","pins":[{"p":"1","c":3,"r":16,"n":"PIB"},{"p":"2","c":4,"r":16,"n":"PIC"},{"p":"3","c":5,"r":16,"n":"PIC"},{"p":"2b","c":4,"r":17,"n":"PIC"}],"body":[[3,16],[4,16],[5,16]]},{"ref":"R13","kind":"R","val":"100k","pins":[{"p":"1","c":7,"r":19,"n":"OUT"},{"p":"2","c":3,"r":19,"n":"PIB"}],"body":[[7,19],[6,19],[5,19],[4,19],[3,19]]},{"ref":"R12","kind":"R","val":"100k","pins":[{"p":"1","c":8,"r":17,"n":"FB"},{"p":"2","c":8,"r":20,"n":"INV"}],"body":[[8,17],[8,18],[8,19],[8,20]]},{"ref":"C10","kind":"C","val":"1µF","pins":[{"p":"1","c":7,"r":22,"n":"INV"},{"p":"2","c":5,"r":22,"n":"PIC"}],"body":[[7,22],[6,22],[5,22]]},{"ref":"R21","kind":"R","val":"10k","pins":[{"p":"1","c":9,"r":20,"n":"FB"},{"p":"2","c":9,"r":23,"n":"GND"}],"body":[[9,20],[9,21],[9,22],[9,23]]},{"ref":"TP7","kind":"TP","val":"OUT","pins":[{"p":"1","c":9,"r":18,"n":"OUT"}],"body":[[9,18]]},{"ref":"TP5","kind":"TP","val":"FB","pins":[{"p":"1","c":14,"r":15,"n":"FB"}],"body":[[14,15]]},{"ref":"TP6","kind":"TP","val":"SET","pins":[{"p":"1","c":12,"r":21,"n":"SET"}],"body":[[12,21]]},{"ref":"C8","kind":"C","val":"220nF","pins":[{"p":"1","c":16,"r":15,"n":"FB"},{"p":"2","c":18,"r":15,"n":"SK1"}],"body":[[16,15],[17,15],[18,15]]},{"ref":"R8","kind":"R","val":"47k","pins":[{"p":"1","c":15,"r":17,"n":"SK2"},{"p":"2","c":18,"r":17,"n":"SK1"}],"body":[[15,17],[16,17],[17,17],[18,17]]},{"ref":"R7","kind":"R","val":"47k","pins":[{"p":"1","c":19,"r":19,"n":"PULSE"},{"p":"2","c":19,"r":16,"n":"SK1"}],"body":[[19,19],[19,18],[19,17],[19,16]]},{"ref":"C7","kind":"C","val":"100nF","pins":[{"p":"1","c":15,"r":19,"n":"SK2"},{"p":"2","c":15,"r":21,"n":"GND"}],"body":[[15,19],[15,20],[15,21]]},{"ref":"C9","kind":"C","val":"1µF","pins":[{"p":"1","c":18,"r":20,"n":"SET"},{"p":"2","c":18,"r":22,"n":"GND"}],"body":[[18,20],[18,21],[18,22]]},{"ref":"R11","kind":"R","val":"100k","pins":[{"p":"1","c":20,"r":18,"n":"SET"},{"p":"2","c":23,"r":18,"n":"SEL"}],"body":[[20,18],[21,18],[22,18],[23,18]]},{"ref":"JP1","kind":"HDR","val":"速度选择","pins":[{"p":"V2","c":24,"r":17,"n":"W2"},{"p":"S","c":24,"r":18,"n":"SEL"},{"p":"V1","c":24,"r":19,"n":"W1"}],"body":[[24,17],[24,18],[24,19]]},{"ref":"R9","kind":"R","val":"10k","pins":[{"p":"1","c":26,"r":15,"n":"V5"},{"p":"2","c":26,"r":18,"n":"SA"}],"body":[[26,15],[26,16],[26,17],[26,18]]},{"ref":"RV1","kind":"POT","val":"10k","pins":[{"p":"1","c":26,"r":19,"n":"SA"},{"p":"2","c":26,"r":20,"n":"W1"},{"p":"3","c":26,"r":21,"n":"GND"},{"p":"2b","c":27,"r":20,"n":"W1"}],"body":[[26,19],[26,20],[26,21]]},{"ref":"R10","kind":"R","val":"10k","pins":[{"p":"1","c":29,"r":15,"n":"V5"},{"p":"2","c":29,"r":18,"n":"SB"}],"body":[[29,15],[29,16],[29,17],[29,18]]},{"ref":"RV2","kind":"POT","val":"10k","pins":[{"p":"1","c":29,"r":19,"n":"SB"},{"p":"2","c":29,"r":20,"n":"W2"},{"p":"3","c":29,"r":21,"n":"GND"},{"p":"2b","c":30,"r":20,"n":"W2"}],"body":[[29,19],[29,20],[29,21]]}],"edges":{"VBAT":[[1,1,2,1],[2,1,3,1],[3,1,4,1],[4,1,5,1],[5,1,6,1],[6,1,7,1],[7,1,8,1],[8,1,9,1],[9,1,10,1],[10,1,11,1],[11,1,12,1],[12,1,13,1],[13,1,14,1],[14,1,15,1],[15,1,16,1],[16,1,17,1],[17,1,18,1],[18,1,19,1],[19,1,20,1],[20,1,21,1],[21,1,22,1],[22,1,23,1],[23,1,24,1],[24,1,25,1],[25,1,26,1],[26,1,27,1],[27,1,28,1],[28,1,29,1],[29,1,30,1],[2,3,2,2],[2,2,2,1],[4,3,3,3],[3,3,2,3],[7,2,7,1],[23,2,23,1],[25,3,25,2],[25,2,25,1]],"GND":[[1,7,2,7],[2,7,3,7],[3,7,4,7],[4,7,5,7],[5,7,6,7],[6,7,7,7],[7,7,8,7],[8,7,9,7],[9,7,10,7],[10,7,11,7],[11,7,12,7],[12,7,13,7],[13,7,14,7],[14,7,15,7],[15,7,16,7],[16,7,17,7],[17,7,18,7],[18,7,19,7],[19,7,20,7],[20,7,21,7],[21,7,22,7],[22,7,23,7],[23,7,24,7],[24,7,25,7],[25,7,26,7],[26,7,27,7],[1,24,2,24],[2,24,3,24],[3,24,4,24],[4,24,5,24],[5,24,6,24],[6,24,7,24],[7,24,8,24],[8,24,9,24],[9,24,10,24],[10,24,11,24],[11,24,12,24],[12,24,13,24],[13,24,14,24],[14,24,15,24],[15,24,16,24],[16,24,17,24],[17,24,18,24],[18,24,19,24],[19,24,20,24],[20,24,21,24],[21,24,22,24],[22,24,23,24],[23,24,24,24],[24,24,25,24],[25,24,26,24],[26,24,27,24],[27,24,28,24],[28,24,29,24],[29,24,30,24],[1,7,1,8],[1,8,1,9],[1,9,1,10],[1,10,1,11],[1,11,1,12],[1,12,1,13],[1,13,1,14],[1,14,1,15],[1,15,1,16],[1,16,1,17],[1,17,1,18],[1,18,1,19],[1,19,1,20],[1,20,1,21],[1,21,1,22],[1,22,1,23],[1,23,1,24],[2,4,2,5],[2,5,2,6],[2,6,2,7],[4,5,3,5],[3,5,2,5],[8,6,8,7],[6,6,6,7],[10,6,10,7],[17,5,17,6],[17,6,17,7],[19,6,19,7],[28,6,27,6],[27,6,27,7],[3,10,2,10],[2,10,1,10],[9,8,9,7],[13,8,13,7],[19,8,19,7],[23,9,23,8],[23,8,23,7],[28,8,28,7],[28,7,28,6],[13,19,13,20],[13,20,13,21],[13,21,13,22],[13,22,13,23],[13,23,13,24],[9,23,9,24],[15,21,14,21],[14,21,13,21],[18,22,18,23],[18,23,18,24],[26,21,26,22],[26,22,26,23],[26,23,26,24],[29,21,28,21],[28,21,27,21],[27,21,26,21]],"V5":[[29,3,29,4],[29,4,29,5],[29,5,29,6],[29,6,29,7],[29,7,29,8],[29,8,29,9],[29,9,29,10],[29,10,29,11],[29,11,29,12],[29,12,29,13],[29,13,29,14],[3,14,4,14],[4,14,5,14],[5,14,6,14],[6,14,7,14],[7,14,8,14],[8,14,9,14],[9,14,10,14],[10,14,11,14],[11,14,12,14],[12,14,13,14],[13,14,14,14],[14,14,15,14],[15,14,16,14],[16,14,17,14],[17,14,18,14],[18,14,19,14],[19,14,20,14],[20,14,21,14],[21,14,22,14],[22,14,23,14],[23,14,24,14],[24,14,25,14],[25,14,26,14],[26,14,27,14],[27,14,28,14],[28,14,29,14],[27,3,27,4],[27,4,28,4],[28,4,29,4],[28,5,29,5],[28,3,29,3],[3,13,3,14],[28,10,29,10],[10,16,10,15],[10,15,10,14],[26,15,26,14],[29,15,29,14]],"LEDA":[[8,5,7,5]],"PIB":[[3,19,3,18],[3,18,3,17],[3,17,3,16]],"SEL":[[24,18,23,18]],"SA":[[26,19,26,18]],"SB":[[29,19,29,18]],"MOTN":[[16,5,16,4],[16,4,16,3],[16,3,15,3],[15,3,14,3],[14,3,13,3],[13,3,12,3],[12,3,11,3],[11,3,10,3],[10,3,9,3],[9,3,9,2],[21,4,20,4],[20,4,19,4],[19,4,18,4],[18,4,17,4],[17,4,16,4]],"GATE":[[14,6,13,6],[13,6,12,6],[12,6,11,6],[11,6,11,5],[15,5,14,5],[14,5,14,6]],"ZEN":[[23,6,23,5],[26,3,26,4],[26,4,26,5],[26,5,25,5],[25,5,24,5],[24,5,23,5]],"TRIG":[[9,11,8,11],[8,13,8,12],[8,12,8,11]],"Q2B":[[19,9,18,9],[18,9,18,8],[20,9,19,9]],"Q2C":[[19,11,19,10],[17,12,18,12],[18,12,19,12],[19,12,19,11]],"INV":[[8,20,8,21],[8,21,9,21],[9,21,10,21],[10,21,11,21],[11,21,11,20],[11,20,11,19],[7,22,8,22],[8,22,8,21]],"SK2":[[15,17,14,17],[14,17,13,17],[13,17,13,16],[15,19,15,18],[15,18,15,17]],"SK1":[[18,17,18,16],[18,16,18,15],[19,16,18,16]],"W2":[[29,20,28,20],[28,20,28,19],[28,19,28,18],[28,18,28,17],[28,17,27,17],[27,17,26,17],[26,17,25,17],[25,17,24,17],[30,20,29,20]],"W1":[[26,20,25,20],[25,20,24,20],[24,20,24,19],[27,20,26,20]],"OUT":[[10,19,9,19],[11,2,10,2],[7,19,8,19],[8,19,9,19],[9,18,9,19]],"ENC":[[5,11,4,11],[4,11,3,11],[4,12,4,11],[6,11,5,11]],"Q3B":[[13,9,12,9],[12,9,11,9],[11,9,11,10],[11,10,11,11],[11,11,11,12],[11,12,11,13],[12,11,11,11],[15,12,14,12],[14,12,13,12],[13,12,12,12],[12,12,11,12]],"SET":[[12,21,12,20],[12,20,12,19],[18,20,17,20],[17,20,16,20],[16,20,15,20],[15,20,14,20],[14,20,14,19],[14,19,14,18],[14,18,13,18],[13,18,12,18],[12,18,12,19],[20,18,19,18],[19,18,18,18],[18,18,18,19],[18,19,18,20]],"PIC":[[5,16,4,16],[4,17,4,16],[5,22,5,21],[5,21,5,20],[5,20,5,19],[5,19,5,18],[5,18,5,17],[5,17,5,16]],"PULSE":[[14,11,13,11],[13,11,13,10],[15,10,14,10],[14,10,13,10],[14,8,14,9],[14,9,14,10],[19,19,20,19],[15,10,16,10]],"FB":[[11,16,12,16],[8,17,9,17],[9,17,10,17],[10,17,11,17],[11,17,11,16],[9,20,10,20],[9,17,9,16],[14,15,13,15],[13,15,12,15],[12,15,12,16],[16,15,15,15],[15,15,14,15]]},"jumpers":{"OUT":[[9,19,10,2]],"PULSE":[[20,19,16,10]],"FB":[[10,20,9,16]]},"nets":["VBAT","GND","LEDA","MOTN","OUT","GATE","ZEN","V5","ENC","TRIG","Q3B","PULSE","Q2B","Q2C","INV","SET","SK2","FB","PIB","PIC","SK1","SEL","W2","W1","SA","SB"],"errs":[]};</script>
+<script>
+(function () {
+  const L = window.LAYOUT, P = 24, M = 36, NS = 'http://www.w3.org/2000/svg';
+  const ROW = L.rows, NM = (c, r) => ROW[r - 1] + c, K = (c, r) => c + ',' + r;
+  const NET = {
+    VBAT: ['电池正极 7.4 V', '#FF4D3D', '电池经过开关、保险丝后进板'], GND: ['地', '#9AA9B4', '所有地连在一起'],
+    V5: ['5 V 基准', '#FF9A2E', 'S8050 射极跟随输出，给编码器、运放、设定电位器供电'], ZEN: ['稳压管 5.6 V', '#E8C547', 'R1 给 1N4734A 供电，作为 Q1 的基准'],
+    LEDA: ['电源灯', '#F08A8A', 'R20 限流'], ENC: ['编码器 A 相', '#58C4DD', '编码器方波，R3 上拉到 5 V'],
+    TRIG: ['触发', '#9AE6B4', '编码器下降沿经 C6 变成负尖脉冲'], Q3B: ['单稳态定时点', '#B794F4', 'R18 × C12 决定脉冲宽度'],
+    Q2C: ['Q2 集电极', '#F6AD55', '翻转时通过 C12 把 Q3 关断'], Q2B: ['Q2 基极', '#FBB6CE', ''],
+    PULSE: ['定宽脉冲', '#C77DFF', '每个编码器脉冲变成一个约 170 µs 的固定宽度脉冲'], SK1: ['滤波中间点', '#F2F2F2', '二阶低通'],
+    SK2: ['滤波输入', '#38B2AC', '接运放 B 同相端'], FB: ['速度反馈', '#4FD1FF', '滤波后的直流电压，和车速成正比'],
+    SA: ['V1 分压', '#B7791F', ''], SB: ['V2 分压', '#805AD5', ''], W1: ['V1 设定（RV1）', '#D4A017', '调 0.5 m/s'],
+    W2: ['V2 设定（RV2）', '#3182CE', '调 1 m/s'], SEL: ['跳线选中的设定', '#FBB6CE', 'JP1 选 V1 或 V2'],
+    SET: ['软启动后的设定', '#A6FF3D', 'R11 × C9 让设定值慢慢升上去'], INV: ['PI 反相输入', '#3B6FE0', ''],
+    PIB: ['PI 反馈 1', '#F687B3', 'R13 和 RV3（调比例）'], PIC: ['PI 反馈 2', '#ED64A6', 'RV3 和 C10（积分）'],
+    OUT: ['运放输出', '#FFD23F', 'PI 调节器输出，经 R14 推 MOS 管'], GATE: ['MOS 管栅极', '#F6E05E', ''],
+    MOTN: ['电机负端', '#FC8181', 'MOS 管漏极，接电机 M−，1N5819 续流'],
+  };
+  const PART = {
+    J1: '电池接口：焊 XH2.54 线（接开关、保险丝之后的电池线），上 + 下 −', C1: '电源滤波，长脚是 +', R20: 'LED 限流', LED1: '电源灯，长脚 A 在上',
+    TP1: '测试点 地：焊一根排针，万用表黑表笔夹这里', R1: '稳压管限流（没有 470 可用 510）', D1: '5.6 V 稳压管，色环（K）朝右', Q1: '5 V 射极跟随。平面朝 A 行（板子上边），从正面看左 C、中 B、右 E', C2: '5 V 滤波，长脚 + 在上', TP2: '测试点 5 V',
+    J2: '电机接口（2 针排针），上 M+ 下 M−，接编码器板上的 M1、M2', Q5: 'MOS 管：金属散热片朝 A 行（板子上边），印字面朝板子中间；从正面看左 G、中 D、右 S。要装散热片：它是线性调速，正常行驶也会发热。散热片和漏极相通，不能碰到任何别的元件脚或焊点', D4: '续流二极管，色环（K）在上，接电池正极', R15: '栅极下拉', R14: '栅极串联电阻',
+    J3: '编码器 4 针排针：自上而下 GND、A、B（板上不连）、VCC，按编码器板上的字对应接', R3: '编码器上拉', TP3: '测试点 编码器 A（万用表 Hz 档测这里）', C6: '触发电容', R17: '触发下拉',
+    D2: '触发二极管，色环（K）朝左', Q3: '单稳态 Q3。平面朝左（第 1 列方向），自上而下 E、B、C', R18: '定时电阻（决定脉冲宽度）', R19: 'Q3 集电极电阻（没有 2.2k 可用 2k）', TP4: '测试点 定宽脉冲', R5: '交叉耦合',
+    Q2: '单稳态 Q2。平面朝左（第 1 列方向），自上而下 E、B、C', R4: 'Q2 集电极电阻', R6: 'Q2 基极下拉', C12: '定时电容（决定脉冲宽度）', C3: '5 V 去耦，用黄色小独石电容 104',
+    U1: 'LM358：先焊 IC 座，缺口朝左；A 组做 PI，B 组做滤波', R12: 'PI 输入电阻', R13: 'PI 比例电阻', R21: '运放 B 输出下拉，让滤波输出更干净', RV3: '调比例（PI 的 P）。3296W 三只脚直列，插 P3、P4、P5，中间是滑动端。如果实物中间脚是错开的，中间脚改插备用孔 Q4', C10: 'PI 积分电容', TP7: '测试点 运放输出',
+    TP5: '测试点 速度反馈', C8: '低通滤波', R8: '低通滤波', C7: '低通滤波', R7: '低通滤波输入', C9: '软启动电容', TP6: '测试点 设定值', R11: '软启动电阻',
+    JP1: '速度选择跳线：跳线帽插上面两针 = V2，插下面两针 = V1', R9: 'V1 分压', RV1: '调 V1（0.5 m/s）。三只脚直列，中间是滑动端。如果实物中间脚是错开的，中间脚改插右边的备用孔 2b', R10: 'V2 分压', RV2: '调 V2（1 m/s）。三只脚直列，中间是滑动端。如果实物中间脚是错开的，中间脚改插右边的备用孔 2b',
+  };
+  const COLOR = { R: '#C9B38A', C: '#3D74D9', CE: '#1E2A44', D: '#2A2A2A', LED: 'rgba(255,60,60,.75)', TO92: '#2B2B2B', TO220: '#2B2B2B', DIP8: '#222', HDR: '#111', POT: '#2F6FD6', TP: '#E6C34A', PAD2: '#444' };
+  const svg = document.getElementById('board'), stage = document.getElementById('stage');
+  let side = 'top', zoom = 1, sel = null;   // sel: {type:'net'|'part', id}
+
+  // ---------- 预处理 ----------
+  const railCells = new Set();
+  L.rails.forEach(([n, c1, r1, c2, r2]) => { for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) railCells.add(n + '|' + K(c, r)); });
+  const isRail = (n, e) => L.rails.some(([rn, c1, r1, c2, r2]) => rn === n && ((r1 === r2 && e[1] === r1 && e[3] === r1 && Math.min(e[0], e[2]) >= Math.min(c1, c2) && Math.max(e[0], e[2]) <= Math.max(c1, c2)) || (c1 === c2 && e[0] === c1 && e[2] === c1 && Math.min(e[1], e[3]) >= Math.min(r1, r2) && Math.max(e[1], e[3]) <= Math.max(r1, r2))));
+  const pinAt = new Map(), netAt = new Map();
+  L.parts.forEach(p => p.pins.forEach(q => { pinAt.set(K(q.c, q.r), { p, q }); if (q.n !== 'NC') netAt.set(K(q.c, q.r), q.n); }));
+  Object.entries(L.edges).forEach(([n, es]) => es.forEach(e => { netAt.set(K(e[0], e[1]), n); netAt.set(K(e[2], e[3]), n); }));
+  Object.entries(L.jumpers).forEach(([n, js]) => js.forEach(e => { netAt.set(K(e[0], e[1]), n); netAt.set(K(e[2], e[3]), n); }));
+  function runs(n) {   // 合并成直线段（不含母线）
+    const es = (L.edges[n] || []).filter(e => !isRail(n, e)), H = {}, V = {}, out = [];
+    es.forEach(e => { if (e[1] === e[3]) (H[e[1]] = H[e[1]] || []).push([Math.min(e[0], e[2]), Math.max(e[0], e[2])]); else (V[e[0]] = V[e[0]] || []).push([Math.min(e[1], e[3]), Math.max(e[1], e[3])]); });
+    const merge = (map, horiz) => Object.entries(map).forEach(([k, iv]) => { iv.sort((a, b) => a[0] - b[0]); let cur = null; iv.forEach(([a, b]) => { if (cur && a <= cur[1]) cur[1] = Math.max(cur[1], b); else { if (cur) out.push(seg(cur)); cur = [a, b]; } }); if (cur) out.push(seg(cur)); function seg([a, b]) { const k2 = +k; return horiz ? [a, k2, b, k2] : [k2, a, k2, b]; } });
+    merge(H, true); merge(V, false);
+    return out.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  }
+  const NETORDER = ['VBAT', 'GND', 'V5', 'ZEN', 'LEDA', 'MOTN', 'GATE', 'ENC', 'TRIG', 'Q3B', 'Q2C', 'Q2B', 'PULSE', 'SK1', 'SK2', 'FB', 'SA', 'SB', 'W1', 'W2', 'SEL', 'SET', 'INV', 'PIB', 'PIC', 'OUT'].filter(n => L.nets.includes(n));
+  const refSort = (a, b) => { const m = s => s.match(/^([A-Z]+)(\d+)/); const x = m(a.ref), y = m(b.ref); return x[1] === y[1] ? x[2] - y[2] : x[1] < y[1] ? -1 : 1; };
+  const PARTS = [...L.parts].sort(refSort);
+
+  // ---------- 画板 ----------
+  const X = c => side === 'bottom' ? M + (L.W - c) * P : M + (c - 1) * P, Y = r => M + (r - 1) * P;
+  const el = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; };
+  const txt = (x, y, s, a, parent) => { const t = el('text', Object.assign({ x, y, 'font-size': 10, fill: '#F3EEE8', 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'paint-order': 'stroke', stroke: '#0B0A0C', 'stroke-width': 3 }, a), parent); t.textContent = s; return t; };
+  const lit = n => !sel || (sel.type === 'net' && sel.id === n) || (sel.type === 'part' && L.parts.find(p => p.ref === sel.id).pins.some(q => q.n === n));
+  const litPart = p => !sel || (sel.type === 'part' && sel.id === p.ref) || (sel.type === 'net' && p.pins.some(q => q.n === sel.id));
+  function draw() {
+    const w = M * 2 + (L.W - 1) * P, h = M * 2 + (L.H - 1) * P;
+    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('width', w * zoom); svg.setAttribute('height', h * zoom);
+    el('rect', { x: M - P * 0.8, y: M - P * 0.8, width: (L.W - 1) * P + P * 1.6, height: (L.H - 1) * P + P * 1.6, rx: 6, fill: '#16201A', stroke: '#2C3A30', 'stroke-width': 2 });
+    for (let c = 1; c <= L.W; c++) { txt(X(c), M - P * 1.15, c, { fill: '#A39A94', 'font-size': 9 }); txt(X(c), M + (L.H - 1) * P + P * 1.15, c, { fill: '#A39A94', 'font-size': 9 }); }
+    for (let r = 1; r <= L.H; r++) { txt(M - P * 1.15, Y(r), ROW[r - 1], { fill: '#A39A94', 'font-size': 9 }); txt(M + (L.W - 1) * P + P * 1.15, Y(r), ROW[r - 1], { fill: '#A39A94', 'font-size': 9 }); }
+    const holes = el('g', {});
+    for (let c = 1; c <= L.W; c++) for (let r = 1; r <= L.H; r++) { el('circle', { cx: X(c), cy: Y(r), r: 6, fill: 'none', stroke: '#5E4E33', 'stroke-width': 2, opacity: .55 }, holes); el('circle', { cx: X(c), cy: Y(r), r: 2.2, fill: '#050505' }, holes); }
+    const showTraces = side !== 'top', tr = el('g', { opacity: side === 'xray' ? .45 : 1 });
+    if (showTraces || side === 'top') {
+      Object.entries(L.edges).forEach(([n, es]) => { if (!NET[n]) return; const on = lit(n); es.forEach(e => { el('line', { x1: X(e[0]), y1: Y(e[1]), x2: X(e[2]), y2: Y(e[3]), stroke: NET[n][1], 'stroke-width': side === 'top' ? 3 : 9, 'stroke-linecap': 'round', opacity: side === 'top' ? (on && sel ? .55 : .12) : (on ? 1 : .12), 'data-net': n, class: 'hit' }, tr); }); });
+    }
+    // 元件
+    const pg = el('g', {});
+    PARTS.forEach(p => drawPart(p, pg));
+    (L.zones || []).forEach(z => { const xa = X(z.x0), xb = X(z.x1); el('rect', { x: Math.min(xa, xb), y: Y(z.y0), width: Math.abs(xb - xa), height: Y(z.y1) - Y(z.y0), fill: 'rgba(154,169,180,.10)', stroke: '#9AA9B4', 'stroke-width': 1.2, 'stroke-dasharray': '5 4', 'pointer-events': 'none' }); if (side !== 'bottom') txt((xa + xb) / 2, Y(z.y0) + 12, z.name + '（留空）', { fill: '#9AA9B4', 'font-size': 9 }); });
+    // 跳线（顶面）
+    Object.entries(L.jumpers).forEach(([n, js]) => js.forEach(e => {
+      const x1 = X(e[0]), y1 = Y(e[1]), x2 = X(e[2]), y2 = Y(e[3]), mx = (x1 + x2) / 2 + (y2 - y1) * .18, my = (y1 + y2) / 2 - (x2 - x1) * .18, on = lit(n);
+      const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+      if (side === 'bottom') { el('path', { d, fill: 'none', stroke: NET[n][1], 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: on ? .7 : .15 }); }
+      else { el('path', { d, fill: 'none', stroke: '#000', 'stroke-width': 8, opacity: on ? .8 : .2 }); el('path', { d, fill: 'none', stroke: NET[n][1], 'stroke-width': 5, opacity: on ? 1 : .2, 'data-net': n, class: 'hit' }); }
+      [[x1, y1], [x2, y2]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 5, fill: NET[n][1], stroke: '#000', 'stroke-width': 1.5, opacity: on ? 1 : .25, 'data-net': n, class: 'hit' }));
+      if (side !== 'bottom') txt(mx, my - 8, '跳线', { fill: NET[n][1], opacity: on ? 1 : .3 });
+    }));
+  }
+  function drawPart(p, g) {
+    const on = litPart(p), op = side === 'bottom' ? (on ? .45 : .1) : (on ? 1 : .18), gg = el('g', { opacity: op, 'data-part': p.ref, class: 'hit', style: 'cursor:pointer' }, g);
+    const xs = p.body.map(([c]) => X(c)), ys = p.body.map(([, r]) => Y(r)), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const pin = n => p.pins.find(q => q.p === n), dashed = side === 'bottom' ? { 'stroke-dasharray': '3 3', fill: 'none' } : {};
+    const fill = (p.ref === 'C3') ? '#E2B93B' : COLOR[p.kind];
+    const st = Object.assign({ stroke: '#F3EEE8', 'stroke-width': 1.2 }, dashed);
+    if (p.kind === 'R' || p.kind === 'C' || p.kind === 'D') {
+      const a = p.pins[0], b = p.pins[1], ax = X(a.c), ay = Y(a.r), bx = X(b.c), by = Y(b.r), horiz = ay === by, t = p.kind === 'C' ? 12 : 10;
+      el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: '#B8B8B8', 'stroke-width': 2 }, gg);
+      const len = Math.hypot(bx - ax, by - ay) - (p.kind === 'C' ? 6 : 14);
+      el('rect', Object.assign({ x: (ax + bx) / 2 - (horiz ? len / 2 : t / 2), y: (ay + by) / 2 - (horiz ? t / 2 : len / 2), width: horiz ? len : t, height: horiz ? t : len, rx: 4, fill }, st), gg);
+      if (p.kind === 'D' && side !== 'bottom') { const k = pin('K'), f = .78, kx = ax + (X(k.c) - ax) * f + (X(k.c) === ax ? 0 : 0), bxk = X(k.c), byk = Y(k.r), oth = p.pins.find(q => q.p === 'A'), px = X(oth.c) + (bxk - X(oth.c)) * .74, py = Y(oth.r) + (byk - Y(oth.r)) * .74; el('rect', { x: px - (horiz ? 2 : t / 2), y: py - (horiz ? t / 2 : 2), width: horiz ? 4 : t, height: horiz ? t : 4, fill: '#DDD' }, gg); }
+    } else if (p.kind === 'CE') {
+      const r = Math.max(x1 - x0, y1 - y0) / 2 + P * .35; el('circle', Object.assign({ cx, cy, r, fill }, st), gg);
+      const pl = pin('+'); if (side !== 'bottom') txt(X(pl.c) + (X(pl.c) === cx ? 0 : 0) + 9, Y(pl.r) - 7, '+', { fill: '#FF9A2E', 'font-size': 12 }, gg);
+    } else if (p.kind === 'LED') { el('circle', Object.assign({ cx, cy, r: P * .62, fill }, st), gg); }
+    else if (p.kind === 'TO92' || p.kind === 'TO220') {
+      const e = p.kind === 'TO92' ? pin('E') : p.pins[0], c2 = p.kind === 'TO92' ? pin('C') : p.pins[2], vx = X(c2.c) - X(e.c), vy = Y(c2.r) - Y(e.r), len = Math.hypot(vx, vy), ux = vx / len, uy = vy / len, nx = -uy, ny = ux, b = p.pins[1], bx = X(b.c), by = Y(b.r);
+      if (p.kind === 'TO92') { const R = P * 1.15, a0 = Math.atan2(uy, ux); const d = `M${bx + ux * R},${by + uy * R} A${R},${R} 0 0 ${side === 'bottom' ? 1 : 0} ${bx - ux * R},${by - uy * R} Z`; el('path', Object.assign({ d: side === 'bottom' ? d : `M${bx + ux * R},${by + uy * R} A${R},${R} 0 0 0 ${bx - ux * R},${by - uy * R} Z`, fill, transform: '' }, st), gg); el('line', { x1: bx + ux * R, y1: by + uy * R, x2: bx - ux * R, y2: by - uy * R, stroke: '#FF9A2E', 'stroke-width': 2.5 }, gg); }
+      else { const hw = P * 1.45, f = P * .5, bk = P * .7; el('rect', Object.assign({ x: Math.min(bx - ux * hw - nx * bk, bx + ux * hw + nx * f), y: Math.min(by - uy * hw - ny * bk, by + uy * hw + ny * f), width: Math.abs(ux * hw * 2) + Math.abs(nx * (f + bk)), height: Math.abs(uy * hw * 2) + Math.abs(ny * (f + bk)), rx: 2, fill }, st), gg); el('line', { x1: bx - ux * hw - nx * bk, y1: by - uy * hw - ny * bk, x2: bx + ux * hw - nx * bk, y2: by + uy * hw - ny * bk, stroke: '#9AA9B4', 'stroke-width': 4 }, gg); }
+    } else if (p.kind === 'DIP8') {
+      el('rect', Object.assign({ x: x0 - P * .45, y: y0 + P * .3, width: x1 - x0 + P * .9, height: y1 - y0 - P * .6, rx: 3, fill }, st), gg);
+      const nx = side === 'bottom' ? x1 + P * .45 : x0 - P * .45; if (side !== 'bottom') el('path', { d: `M${nx},${cy - 6} A6,6 0 0 1 ${nx},${cy + 6}`, fill: '#0B0A0C', stroke: '#F3EEE8' }, gg);
+      p.pins.forEach(q => { if (side !== 'bottom') txt(X(q.c), Y(q.r) + (q.r === Math.min(...p.pins.map(z => z.r)) ? 13 : -13), q.p, { 'font-size': 8, fill: '#A39A94' }, gg); });
+    } else if (p.kind === 'POT') { el('rect', Object.assign({ x: x0 - P * .45, y: y0 - P * .45, width: x1 - x0 + P * .9, height: y1 - y0 + P * .9, rx: 3, fill }, st), gg); if (side !== 'bottom') txt(cx, cy, '↻', { 'font-size': 14 }, gg); }
+    else if (p.kind === 'HDR') { p.pins.forEach(q => { el('rect', Object.assign({ x: X(q.c) - P * .48, y: Y(q.r) - P * .48, width: P * .96, height: P * .96, fill }, st), gg); if (side !== 'bottom') txt(X(q.c) + (p.pins[0].r === p.pins[p.pins.length - 1].r ? 0 : -P * 1.05), Y(q.r) + (p.pins[0].r === p.pins[p.pins.length - 1].r ? -P * .9 : 0), q.p, { 'font-size': 8, fill: '#FFD23F', 'text-anchor': p.pins[0].r === p.pins[p.pins.length - 1].r ? 'middle' : 'end' }, gg); }); }
+    else if (p.kind === 'PAD2') { p.pins.forEach(q => { el('circle', { cx: X(q.c), cy: Y(q.r), r: 8, fill: 'none', stroke: '#FF4D3D', 'stroke-width': 2 }, gg); if (side !== 'bottom') txt(X(q.c) - 14, Y(q.r), q.p, { fill: q.p === '+' ? '#FF4D3D' : '#9AA9B4', 'font-size': 12 }, gg); }); }
+    else if (p.kind === 'TP') { const q = p.pins[0]; el('circle', { cx: X(q.c), cy: Y(q.r), r: 7, fill: 'none', stroke: fill, 'stroke-width': 2 }, gg); }
+    // 引脚
+    p.pins.forEach(q => { const col = q.n === 'NC' ? '#555' : NET[q.n][1]; el('circle', { cx: X(q.c), cy: Y(q.r), r: side === 'bottom' ? 6 : 4, fill: q.p === '2b' && side !== 'bottom' ? 'none' : col, 'stroke-dasharray': q.p === '2b' ? '2 2' : 'none', stroke: q.p === '2b' && side !== 'bottom' ? col : '#000', 'stroke-width': q.p === '2b' ? 1.5 : 1, 'data-net': q.n, class: 'hit' }, gg); });
+    // 标签
+    const lx = p.kind === 'TP' ? X(p.pins[0].c) : cx, ly = p.kind === 'TP' ? Y(p.pins[0].r) - 13 : (p.kind === 'R' || p.kind === 'D' || p.kind === 'C') && p.pins[0].r === p.pins[1].r ? cy - 13 : cy;
+    const lbl = p.kind === 'TP' ? p.val : p.ref, lx2 = (p.kind === 'R' || p.kind === 'D' || p.kind === 'C') && p.pins[0].c === p.pins[1].c ? cx + 15 : lx;
+    txt(lx2, ly, lbl, { 'font-size': p.kind === 'TP' ? 9 : 10, fill: p.kind === 'TP' ? '#E6C34A' : '#FFFFFF', 'font-weight': 600, 'text-anchor': lx2 !== lx ? 'start' : 'middle' }, gg);
+    if (side !== 'bottom' && ['R', 'C', 'CE', 'D', 'POT'].includes(p.kind)) txt(lx2, ly + 11, p.val.replace(' 16V', ''), { 'font-size': 8, fill: '#A39A94', 'text-anchor': lx2 !== lx ? 'start' : 'middle' }, gg);
+  }
+
+  // ---------- 交互 ----------
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+  function cellFromEvent(ev) { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); let c = Math.round((p.x - M) / P) + 1; if (side === 'bottom') c = L.W + 1 - c; const r = Math.round((p.y - M) / P) + 1; return c >= 1 && c <= L.W && r >= 1 && r <= L.H ? [c, r] : null; }
+  svg.addEventListener('mousemove', ev => { const cr = cellFromEvent(ev); if (!cr) { tip.hidden = true; return; } const k = K(...cr), pa = pinAt.get(k), n = netAt.get(k); tip.innerHTML = `<b>${NM(...cr)}</b>` + (pa ? ` · ${pa.p.ref}.${pa.q.p}` : '') + (n && NET[n] ? `<br>${NET[n][0]}` : '<br><span style="color:#A39A94">空孔</span>'); tip.style.left = ev.clientX + 14 + 'px'; tip.style.top = ev.clientY + 14 + 'px'; tip.hidden = false; });
+  svg.addEventListener('mouseleave', () => { tip.hidden = true; });
+  svg.addEventListener('click', ev => { const t = ev.target.closest('[data-part],[data-net]'); if (!t) { select(null); return; } const pr = ev.target.closest('[data-part]'); if (ev.target.dataset.net && ev.target.dataset.net !== 'NC' && !(pr && ev.target.tagName === 'rect')) select({ type: 'net', id: ev.target.dataset.net }); else if (pr) select({ type: 'part', id: pr.dataset.part }); });
+  function select(s) { if (s && sel && s.type === sel.type && s.id === sel.id) s = null; sel = s; draw(); card(); list(); }
+  function card() {
+    const c = document.getElementById('card');
+    if (!sel) { c.innerHTML = '<span class="k">SELECT</span><h3>点一下看详情</h3><p class="muted">点板上的元件、焊盘，或者下面列表里的条目。再点一次取消高亮。</p>'; return; }
+    if (sel.type === 'part') { const p = L.parts.find(x => x.ref === sel.id); c.innerHTML = `<span class="k">PART</span><h3>${p.ref} · ${p.val}</h3><p class="muted">${PART[p.ref] || ''}</p><p class="mono" style="font-size:12px;margin-top:6px">${p.pins.map(q => `${q.p} → ${NM(q.c, q.r)} ${q.n === 'NC' ? '不接' : NET[q.n][0]}`).join('<br>')}</p>`; return; }
+    const n = sel.id, pins = []; L.parts.forEach(p => p.pins.forEach(q => { if (q.n === n) pins.push(`${p.ref}.${q.p}(${NM(q.c, q.r)})`); }));
+    c.innerHTML = `<span class="k">NET</span><h3><span class="dot" style="display:inline-block;background:${NET[n][1]};margin-right:6px"></span>${NET[n][0]}</h3><p class="muted">${NET[n][2] || ''}</p><p class="mono" style="font-size:12px;margin-top:6px">${pins.join('、')}</p>`;
+  }
+  let tab = 'parts';
+  function list() {
+    const box = document.getElementById('list');
+    if (tab === 'parts') box.innerHTML = PARTS.map(p => `<button type="button" class="item" data-part="${p.ref}" aria-pressed="${!!(sel && sel.type === 'part' && sel.id === p.ref)}"><span class="dot" style="background:${p.ref === 'C3' ? '#E2B93B' : COLOR[p.kind]};border-radius:2px"></span><span>${p.ref} <span class="muted">${p.val}</span></span><small>${NM(p.pins[0].c, p.pins[0].r)}</small></button>`).join('');
+    else box.innerHTML = NETORDER.map(n => `<button type="button" class="item" data-net="${n}" aria-pressed="${!!(sel && sel.type === 'net' && sel.id === n)}"><span class="dot" style="background:${NET[n][1]}"></span><span>${NET[n][0]}</span><small>${L.parts.reduce((s, p) => s + p.pins.filter(q => q.n === n).length, 0)} 脚</small></button>`).join('');
+  }
+  document.getElementById('list').addEventListener('click', ev => { const b = ev.target.closest('.item'); if (!b) return; select(b.dataset.part ? { type: 'part', id: b.dataset.part } : { type: 'net', id: b.dataset.net }); });
+  document.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => { tab = b.id === 'tab-parts' ? 'parts' : 'nets'; document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', String(x === b))); list(); }));
+  const notes = { top: '正面：元件、顶面跳线。底面走线只在选中网络时淡淡显示。', bottom: '反面：已左右镜像，列号从右往左。照这个焊底面连线。', xray: '透视：从正面看，底面走线半透明叠在下面。' };
+  document.querySelectorAll('[data-side]').forEach(b => b.addEventListener('click', () => { side = b.dataset.side; document.querySelectorAll('[data-side]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.getElementById('side-note').textContent = notes[side]; draw(); }));
+  document.getElementById('zoom-in').addEventListener('click', () => { zoom = Math.min(2.4, zoom + .2); draw(); });
+  document.getElementById('zoom-out').addEventListener('click', () => { zoom = Math.max(.6, zoom - .2); draw(); });
+  document.getElementById('side-note').textContent = notes.top;
+
+  // ---------- 清单、步骤、表格 ----------
+  const jn = Object.values(L.jumpers).reduce((s, a) => s + a.length, 0), allRuns = NETORDER.reduce((s, n) => s + runs(n).length, 0);
+  document.getElementById('chips').innerHTML = [[L.parts.filter(p => p.kind !== 'TP').length, '个元件'], [L.parts.filter(p => p.kind === 'TP').length, '个测试点'], [allRuns, '段底面连线'], [jn, '根顶面跳线'], [NETORDER.length, '个网络']].map(([b, s]) => `<div class="chip"><b>${b}</b><span>${s}</span></div>`).join('');
+  const railTxt = L.rails.map(([n, c1, r1, c2, r2]) => `${NET[n][0]}：${NM(c1, r1)} → ${NM(c2, r2)}`).join('；');
+  const steps = [
+    ['认方向、标 A1', '正面朝上、长边横放，在左上角孔旁边用记号笔写 A1。整块 7×9 cm 板的 30×24 个孔全部用到。'],
+    ['先焊母线', '底面用镀锡线（或剪下的电阻脚）沿整排焊好：' + railTxt + '。'],
+    ['从矮到高装元件', '电阻、二极管 → IC 座、排针、测试针 → 瓷片/薄膜电容 → 三极管、电位器 → 电解电容、MOS 管。注意方向：二极管色环、电解电容长脚、三极管平面朝向、IC 座缺口，点元件看说明。'],
+    ['焊底面连线', '照反面图和下面的接线清单，一个网络一个网络地焊，焊完打勾。标"拉锡"的是相邻两孔用焊锡连，标"铺线"的用裸铜线。不同颜色的线不能碰到一起。'],
+    ['飞顶面跳线', `正面用带皮导线连 ${jn} 根跳线：` + Object.entries(L.jumpers).map(([n, js]) => js.map(e => `${NET[n][0]} ${NM(e[0], e[1])} ↔ ${NM(e[2], e[3])}`).join('；')).join('；') + '。'],
+    ['不插 LM358 先通电', '接电池，量 TP2 对 TP1 应该是 4.5–5.1 V，电源灯亮，Q1 不烫。有问题先断电查。'],
+    ['插 LM358、接编码器和电机', '断电插上 LM358（缺口朝左），接 J3 编码器、J2 电机，跳线帽插到 V1。按下表逐个测试点核对，再调 RV3 和 RV1/RV2。'],
+  ];
+  document.getElementById('steps').innerHTML = steps.map(([b, p]) => `<li><b>${b}</b><p>${p}</p></li>`).join('');
+  let done = {}; try { done = JSON.parse(localStorage.getItem('wiring-done-v1') || '{}'); } catch (e) { }
+  const nets = document.getElementById('nets');
+  nets.innerHTML = NETORDER.map(n => {
+    const rs = runs(n), js = L.jumpers[n] || [], pins = []; L.parts.forEach(p => p.pins.forEach(q => { if (q.n === n) pins.push(p.ref + '.' + q.p); }));
+    if (!rs.length && !js.length && !L.rails.some(x => x[0] === n)) return '';
+    const items = rs.map(e => { const id = n + ':' + e.join(','), d = done[id]; const lenH = Math.abs(e[2] - e[0]) + Math.abs(e[3] - e[1]); return `<label class="${d ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${d ? 'checked' : ''}><span><span class="seg-tag">${lenH === 1 ? '拉锡' : '铺线'}</span>${NM(e[0], e[1])} → ${NM(e[2], e[3])}（${e[1] === e[3] ? '横' : '竖'} ${lenH} 格）</span></label>`; })
+      .concat(js.map(e => { const id = n + ':J' + e.join(','), d = done[id]; return `<label class="${d ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${d ? 'checked' : ''}><span><span class="seg-tag">跳线</span>${NM(e[0], e[1])} ↔ ${NM(e[2], e[3])}（正面带皮线）</span></label>`; }));
+    const rail = L.rails.filter(x => x[0] === n).map(x => `${NM(x[1], x[2])}→${NM(x[3], x[4])}`).join('、');
+    return `<div class="net" data-net="${n}"><header><span class="dot" style="background:${NET[n][1]}"></span><h3>${NET[n][0]}</h3></header><p class="who">${rail ? '母线 ' + rail + '；' : ''}连到 ${pins.join('、')}</p>${items.join('')}</div>`;
+  }).join('');
+  nets.addEventListener('change', ev => { const i = ev.target; if (!i.dataset.id) return; done[i.dataset.id] = i.checked; i.closest('label').classList.toggle('done', i.checked); try { localStorage.setItem('wiring-done-v1', JSON.stringify(done)); } catch (e) { } });
+  nets.addEventListener('click', ev => { const h = ev.target.closest('.net header'); if (h) { select({ type: 'net', id: h.parentElement.dataset.net }); document.getElementById('h-board').scrollIntoView({ behavior: 'smooth' }); } });
+  const TPV = { GND: '0 V，作参考', V5: '4.5–5.1 V（不插运放时也应如此）', ENC: '轮子转动时 0/5 V 方波，万用表 Hz 档读频率（标定就看它）', PUL: '示波器：每个编码器脉冲对应一个正脉冲，宽度约 165 µs（初始参考，以实测为准）', FB: '随车速变化。约 0.55 V（0.5 m/s）、1.1 V（1 m/s）只是初始参考，以实测为准', SET: '稳定后应等于 FB', OUT: '正常行驶约 1.8–2.6 V（初始参考）。LM358 最高只能输出到约 5 V 基准减 1.5 V；顶在最高不动时，要再量 Q5 的 D–S 压降和电机两端电压才能判断原因' };
+  document.getElementById('tps').innerHTML = '<caption style="text-align:left;padding:0 0 8px"><h3>测试点（黑表笔接 TP1）</h3></caption><tr><th>测试点</th><th>孔</th><th>正常值</th></tr>' + PARTS.filter(p => p.kind === 'TP').map(p => `<tr><td>${p.ref} ${p.val}</td><td class="mono">${NM(p.pins[0].c, p.pins[0].r)}</td><td>${TPV[p.val] || ''}</td></tr>`).join('');
+  document.getElementById('bom').innerHTML = '<caption style="text-align:left;padding:0 0 8px"><h3>板上元件：每只脚插哪个孔</h3></caption><tr><th>位号</th><th>型号 / 值</th><th>脚 → 孔</th><th>说明</th></tr>' + PARTS.filter(p => p.kind !== 'TP').map(p => `<tr><td class="mono">${p.ref}</td><td>${p.val}</td><td class="mono" style="white-space:normal">${p.pins.map(q => (/^[12]$/.test(q.p) && p.pins.length === 2 ? '' : q.p + ' ') + NM(q.c, q.r)).join('、')}</td><td class="muted">${PART[p.ref] || ''}</td></tr>`).join('');
+  document.getElementById('foot').textContent = `布局由脚本生成并自动校验：所有网络连通，没有两个网络共用一个孔。共 ${L.parts.length} 个位号。元件值按这次买到的器件选；单稳态脉宽 ≈ 0.76 × R18 × C12，若编码器频率高于 2.5 kHz，把 C12 换成 10 nF。元件之间按实物尺寸查过碰撞。`;
+  ['top', 'bottom'].forEach(sd => { const box = document.getElementById('print-' + sd); if (!box) return; side = sd; draw(); const c = svg.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('height'); c.setAttribute('width', '100%'); box.appendChild(c); });
+  side = 'top'; draw(); card(); list();
+})();
+</script>
+
+</body></html>
