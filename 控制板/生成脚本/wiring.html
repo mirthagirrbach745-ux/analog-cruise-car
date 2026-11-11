@@ -1,0 +1,273 @@
+<title>控制板接线图</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+/* 布局：和搭建手册同一套二号机配色。上：读图说明；中：洞洞板（正面/反面切换）+ 元件/网络列表；下：焊接清单、上电检查。单一深色主题 */
+:root{
+  --bg:#0B0A0C; --panel:#141215; --panel-2:#1D191C; --ink:#F3EEE8; --muted:#A39A94; --line:#3B2B2D; --grid:#211819;
+  --red:#E3241B; --red-soft:rgba(227,36,27,.17); --accent:#FF7A1A; --accent-soft:rgba(255,122,26,.14); --on-accent:#160A03;
+  --green:#A6FF3D; --board:#16201A; --board-edge:#2C3A30; --pad:#7A6440; --hole:#050505;
+  --f-title:"Noto Serif SC","Songti SC","SimSun",serif; --f-hud:"Barlow Condensed","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --c:linear-gradient(var(--accent),var(--accent));
+  --frame:var(--c) top left/14px 2px no-repeat,var(--c) top left/2px 14px no-repeat,var(--c) top right/14px 2px no-repeat,var(--c) top right/2px 14px no-repeat,var(--c) bottom left/14px 2px no-repeat,var(--c) bottom left/2px 14px no-repeat,var(--c) bottom right/14px 2px no-repeat,var(--c) bottom right/2px 14px no-repeat;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(1000px 480px at 88% -8%,rgba(227,36,27,.12),transparent 62%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-family:var(--f-title);font-weight:900;font-size:clamp(34px,5.4vw,60px);letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-family:var(--f-title);font-weight:900;font-size:clamp(24px,3.2vw,34px)}
+h3{font-family:var(--f-hud);font-weight:700;font-size:18px;letter-spacing:.04em}
+p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-hud);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+header{display:flex;flex-direction:column;gap:12px;padding-top:14px;position:relative}
+header::before{content:"";position:absolute;left:0;top:0;width:min(300px,70%);height:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,transparent 9px 18px)}
+.lede{max-width:72ch;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);padding:6px 12px;display:flex;gap:8px;align-items:baseline}
+.chip b{font:700 22px var(--f-hud)}
+.chip span{font-size:13px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.how div{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:14px;color:var(--muted)}
+.how b{display:block;color:var(--ink);font:700 16px var(--f-hud);letter-spacing:.04em}
+
+/* 看板区 */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:1000px){.bench{grid-template-columns:minmax(0,1fr)}}
+.viewer,.side,.box{background:var(--frame),var(--panel);border:1px solid var(--line)}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--line);align-items:center}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 14.5px var(--f-hud);letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.toolbar .note{font-size:13px;color:var(--muted);margin-left:auto}
+.stage{overflow:auto;max-height:78vh;background:#070707;position:relative}
+#board{display:block}
+.tip{position:fixed;z-index:20;pointer-events:none;background:rgba(11,10,12,.95);border:1px solid var(--accent);padding:6px 10px;font-size:13px;max-width:280px}
+.tip b{font-family:var(--f-mono);color:var(--accent)}
+.side{display:flex;flex-direction:column;min-width:0;max-height:calc(78vh + 54px)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:11px 8px 9px;font:900 17px var(--f-title);letter-spacing:.06em;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.card{padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px;min-height:96px}
+.card h3{font-family:var(--f-title);font-weight:900;font-size:19px;margin-bottom:4px}
+.card .k{font:600 11px var(--f-hud);letter-spacing:.24em;color:var(--accent)}
+.list{overflow:auto;padding:6px}
+.item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-left:2px solid transparent;background:none;padding:6px 8px;font-size:13.5px}
+.item:hover{background:var(--red-soft)}
+.item[aria-pressed="true"]{border-left-color:var(--accent);background:var(--accent-soft)}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.7)}
+.item small{color:var(--muted);font-family:var(--f-mono);font-size:12px}
+
+/* 清单区 */
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;position:relative;padding-top:18px}
+.sec-head::before{content:"";position:absolute;left:0;top:0;width:min(260px,70%);height:6px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,transparent 9px 18px)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{border:1px solid var(--line);background:var(--panel);padding:10px 14px 10px 56px;position:relative}
+.steps li::before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;left:12px;top:10px;width:32px;height:28px;display:grid;place-items:center;font:700 14px var(--f-hud);background:var(--red);color:#fff;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.steps b{font:700 16px var(--f-hud);letter-spacing:.04em}
+.steps p{font-size:14px;color:var(--muted)}
+.nets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.net{border:1px solid var(--line);background:var(--panel);padding:10px 12px}
+.net header{flex-direction:row;align-items:center;gap:8px;padding:0}
+.net header::before{display:none}
+.net h3{font-size:17px}
+.net .who{font-size:12.5px;color:var(--muted);margin:4px 0 6px}
+.net label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:2px 0;cursor:pointer}
+.net label.done{color:var(--muted);text-decoration:line-through}
+.net input{accent-color:var(--accent);margin-top:4px}
+.net .seg-tag{font:600 11px var(--f-hud);letter-spacing:.12em;color:var(--accent);margin-right:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font:600 12px var(--f-hud);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.tbl td.mono{white-space:nowrap}
+.scroll-x{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{padding:14px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.stack{display:grid;gap:14px}
+#bom td:nth-child(1),#bom td:nth-child(2),#bom th{white-space:nowrap}
+#tps td:nth-child(1),#tps th{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.box h3{margin-bottom:8px}
+.box ul,.box ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:5px}
+.warn{border:1px solid var(--red);border-left:4px solid var(--red);background:var(--red-soft);padding:10px 14px;font-size:14px}
+.warn b{color:var(--red)}
+.print-only{display:none}
+.board-print h3{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:A4;margin:11mm}
+  :root{--bg:#fff;--panel:#fff;--panel-2:#fff;--ink:#111;--muted:#444;--line:#bbb;--grid:#eee;--red:#B3140C;--red-soft:#FCEDEC;--accent:#B34700;--accent-soft:#fff;--frame:linear-gradient(#fff,#fff);color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important}
+  body{font-size:12.5px;padding:0}
+  .wrap{gap:16px;max-width:none}
+  .screen-only,.tip{display:none!important}
+  .print-only{display:block}
+  .board-print{break-before:page;break-inside:avoid}
+  .net,.steps li,tr,.box,.warn,.how div{break-inside:avoid}
+  .nets{display:block;columns:3;column-gap:6px}
+  .net{margin-bottom:6px}
+  .net{padding:6px 8px}.net label{font-size:11.5px}.net .who{font-size:10.5px}
+  .tbl{font-size:11.5px}.tbl th,.tbl td{padding:4px 6px}
+  h1{font-size:30px}h2{font-size:21px}
+  .sec-head{margin-bottom:8px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Perfboard · 7×9 cm 洞洞板 · 30×24 孔</span>
+    <h1>控制板<em>接线图</em></h1>
+    <p class="lede">定宽脉冲测速、低通滤波、PI 调速、MOS 管驱动都在这一块板上。每个孔都有坐标（行字母 + 列号，比如 K15），元件放哪个孔、底面哪两个孔之间连锡、顶面哪里飞跳线，都画在下面。<span class="screen-only">点任意一个元件或网络就会单独高亮。</span></p>
+    <div class="chips" id="chips"></div>
+    <div class="how">
+      <div><b>先认方向</b>正面（插元件那面）朝上、长边横放，左上角那个孔就是 A1。往右列号变大，往下行字母往后排。</div>
+      <div><b>反面图已经镜像</b>反面图是把板子像翻书一样左右翻过来看到的样子：行不变，列号变成从右往左数，孔名不变。照着它焊底面。</div>
+      <div><b>颜色 = 网络</b>同一种颜色的线和焊盘是连在一起的；不同颜色绝对不能碰到一起。</div>
+      <div><b>底面走线怎么焊</b>相邻两个孔之间用焊锡桥接，或者铺一段镀锡线（剪下的电阻脚就行），沿着图上的线走。</div>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-brief">
+    <div class="sec-head"><span class="eyebrow">Read first</span><h2 id="h-brief">给焊接同学：先看这里</h2></div>
+    <div class="stack">
+      <div class="warn"><b>规则限制：</b>比赛不许用单片机、电机驱动芯片和专用模块，所以这块板只有运放、三极管、MOS 管和阻容。请不要换成任何模块或芯片。元件值不要随意改，没有的阻值按下面"可以替代"处理。</div>
+      <div class="cols">
+        <div class="box"><h3>这块板做什么</h3>
+          <ul>
+            <li>编码器每来一个脉冲，Q2、Q3 就输出一个固定宽度（约 165 µs）的脉冲。</li>
+            <li>脉冲经 LM358 的 B 组滤成直流电压 FB，它和车速成正比。</li>
+            <li>LM358 的 A 组把 FB 和设定值 SET 比较，做 PI 调节，输出去推 MOS 管 Q5，控制电机电流。</li>
+            <li>JP1 跳线帽选两档速度，RV1 调 0.5 m/s，RV2 调 1 m/s，RV3 调稳定性。</li>
+          </ul></div>
+        <div class="box"><h3>板外怎么接</h3>
+          <ul>
+            <li><b>电池 → J1</b>：电池盒红线先串自恢复保险丝，再串拨动开关，接 J1 的 +（C2 孔）；黑线接 J1 的 −（D2 孔）。<b>接反会烧元件</b>，通电前用万用表确认。</li>
+            <li><b>电机 → J2</b>：编码器小板上的 M1、M2（电机两根线）接 J2 两针。车往后跑就把这两根对调。</li>
+            <li><b>编码器 → J3</b>：按编码器小板上的字接：GND→GND，VCC（3.3–5 V）→VCC，A 相（C1）→A，B 相（C2）插在 B 位（板上不连）。</li>
+            <li>电机两个接线片之间并一个 104 独石电容，减小电刷干扰。</li>
+          </ul></div>
+        <div class="box"><h3>最容易装反的 9 处</h3>
+          <ul>
+            <li><b>U1 LM358</b>：先焊 IC 座，缺口朝左（第 1 列方向），1 脚在左下角 S10。</li>
+            <li><b>Q5 IRLZ44N</b>：金属背板朝板子上边（A 行），<b>要装散热片</b>。图上虚线框是给散热片留的位置。金属背板和散热片都与漏极相通，不能碰到别的元件脚、焊点或地线。</li>
+            <li><b>Q1</b>：平面朝板子上边（A 行）。<b>Q2、Q3</b>：平面朝左。</li>
+            <li><b>D1 稳压管</b>：黑环在右（F23）。<b>D2</b>：黑环在左（M8）。<b>D4</b>：色环在上（A21）。</li>
+            <li><b>C1、C2 电解电容</b>：长脚是 +，C1 的 + 在 C4，C2 的 + 在 E28。</li>
+            <li><b>LED1</b>：长脚在上（E8）。</li>
+            <li><b>RV1、RV2、RV3（3296W）</b>：标准件三只脚是直列的，间距 2.54 mm，中间是滑动端，插图上实心的三个孔。<b>先拿实物对一下孔</b>：如果你买到的中间脚是错开一格的，中间脚改插旁边虚线圈的备用孔（已经连到同一个网络）。不要硬插。</li>
+          </ul></div>
+        <div class="box"><h3>可以替代、可以变通</h3>
+          <ul>
+            <li>470 Ω 没有就用 510 Ω；2.2 k 没有就用 2 k；47 k 没有就用 51 k（R6、R7、R8 三个用同一种）。</li>
+            <li>跨 3 格的电阻平放刚好；放不下可以立着装（一只脚弯下来）。</li>
+            <li>1 µF、220 nF 薄膜电容比较厚，位置已留够；要是买到的更厚，可以稍微斜着装。</li>
+            <li>测试点 TP1–TP7 各焊一根单排针，方便夹表笔。</li>
+            <li>洞洞板如果比 30×24 孔多（比如 31×26），从左上角数起，多出来的孔空着。</li>
+            <li>C7、C8、C12、C6 用薄膜电容（CBB），只有 C3 用独石电容。</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="print-only" aria-label="板图">
+    <div class="board-print"><h3>正面图（插元件这一面，A1 在左上角）· 粗弧线是顶面跳线</h3><div id="print-top"></div></div>
+    <div class="board-print"><h3>反面图（焊接面，已左右镜像，A1 在右上角）· 彩色粗线是要连的线，同色相连、异色不能碰</h3><div id="print-bottom"></div></div>
+  </section>
+
+  <section class="screen-only" aria-labelledby="h-board">
+    <div class="sec-head"><span class="eyebrow">Board view</span><h2 id="h-board">洞洞板</h2></div>
+    <div class="bench">
+      <div class="viewer">
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="看哪一面">
+            <button type="button" data-side="top" aria-pressed="true">正面 · 元件</button>
+            <button type="button" data-side="bottom" aria-pressed="false">反面 · 焊接（镜像）</button>
+            <button type="button" data-side="xray" aria-pressed="false">透视</button>
+          </div>
+          <div class="seg" role="group" aria-label="缩放">
+            <button type="button" id="zoom-out" aria-label="缩小">−</button>
+            <button type="button" id="zoom-in" aria-label="放大">＋</button>
+          </div>
+          <span class="note" id="side-note"></span>
+        </div>
+        <div class="stage" id="stage"><svg id="board" role="img" aria-label="洞洞板布局"></svg></div>
+      </div>
+      <div class="side">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-parts" aria-selected="true">元件</button>
+          <button type="button" role="tab" id="tab-nets" aria-selected="false">网络</button>
+        </div>
+        <div class="card" id="card"><span class="k">SELECT</span><h3>点一下看详情</h3><p class="muted">点板上的元件、焊盘，或者下面列表里的条目。再点一次取消高亮。</p></div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-steps">
+    <div class="sec-head"><span class="eyebrow">Build order</span><h2 id="h-steps">焊接顺序</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section aria-labelledby="h-wire">
+    <div class="sec-head"><span class="eyebrow">Wiring checklist</span><h2 id="h-wire">逐条接线清单</h2>
+      <p class="muted">按网络分组，每一条是一段直线。"拉锡"是相邻两孔用焊锡连，"铺线"是用裸铜线贴着焊盘走、每个孔点一下锡，"跳线"是正面的带皮导线。焊完一条打一个勾。<span class="screen-only">进度会记在这台电脑的浏览器里。</span></p></div>
+    <div class="nets" id="nets"></div>
+  </section>
+
+  <section aria-labelledby="h-test">
+    <div class="sec-head"><span class="eyebrow">Power-on check</span><h2 id="h-test">上电检查和测试点</h2></div>
+    <div class="stack">
+      <div class="box scroll-x"><table class="tbl" id="tps"></table></div>
+      <div class="box scroll-x"><table class="tbl" id="bom"></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tune">
+    <div class="sec-head"><span class="eyebrow">Tuning</span><h2 id="h-tune">调试和标定</h2></div>
+    <ol class="steps">
+      <li><b>通电前</b><p>万用表蜂鸣档：J1 的 + 和 − 之间不能通；A 行（电池正极）、N 行（5 V）、G 行（地）三条母线两两不通。</p></li>
+      <li><b>不插 LM358 通电</b><p>电源灯亮；TP2 对 TP1 是 4.5–5.1 V；用手转车轮，TP3 在 0 V 和 5 V 之间跳。不对就断电检查。</p></li>
+      <li><b>断电，插上 LM358，把车架空</b><p>跳线帽插 V1（下面两针）。<b>跳线帽必须一直插着，不能空着通电</b>，否则设定值会慢慢飘高，电机越转越快。</p></li>
+      <li><b>先把设定值调低</b><p>通电，量 TP6。拧 RV1，让 TP6 在 0.3 V 左右，轮子应该慢慢转起来并且转速稳定。再把跳线帽换到 V2，拧 RV2 让 TP6 在 0.6 V 左右。</p></li>
+      <li><b>调稳定性（RV3）</b><p>先拧到中间位置。如果轮速有规律地忽快忽慢，就往一个方向拧 5 圈再看：变好就继续，变差就反向拧。用手轻轻捏一下轮子再松开，转速应该很快回到原来的值，不来回摆。</p></li>
+      <li><b>测 Q5 的发热</b><p>装好散热片，让车带 200 g 载重、用 0.5 m/s 那档跑（这一档 Q5 上的压降最大）。量电机电流 I 和 Q5 的 D–S 压降 V，功耗 = V × I。跑几分钟后摸一下散热片：烫手就换更大的散热片。不装散热片时每 1 W 大约升温 60 °C。</p></li>
+      <li><b>标定速度</b><p>万用表 Hz 档量 TP3 的频率（只量 A 相这一路，不是 AB 两相合起来的计数）。目标频率 = 车速 ÷（3.1416 × 轮子直径）× 减速比 × 电机轴每转一圈 A 相的脉冲数。<b>下面的数字有前提</b>：减速比 30、每圈 7 个脉冲、轮径 43 mm 时，0.5 m/s 约 777 Hz，1 m/s 约 1555 Hz。这三个前提有一个不符，数字就不对，所以它们只用来做初调。最终以地上跑 5 m 的计时为准：按"实测时间 ÷ 目标时间"的比例修正频率，再跑再修。</p></li>
+      <li><b>锁定</b><p>调好后记下两档的频率，在三个电位器的螺丝上点一滴指甲油。每次比赛前把电池充满，再量一次频率确认没变。</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <div class="sec-head"><span class="eyebrow">Troubleshooting</span><h2 id="h-fix">出问题怎么查</h2></div>
+    <div class="box scroll-x"><table class="tbl">
+      <tr><th>现象</th><th>先查什么</th></tr>
+      <tr><td>电源灯不亮</td><td>开关、保险丝、电池方向；J1 两个焊点；LED1 是否装反。</td></tr>
+      <tr><td>TP2 没有 5 V 或很低</td><td>D1 是否装反（装反时 TP2 只有约 0.1 V）；Q1 方向；R1 是否虚焊。</td></tr>
+      <tr><td>一通电电机就全速转，调 RV1、RV2 没反应</td><td>TP3 有没有方波（没有：编码器线接错或 VCC 没接）；TP4 有没有脉冲（没有：查 Q2、Q3、D2 方向和 C12）；TP5 是否随转速变化。反馈断了，电机就会全速。</td></tr>
+      <tr><td>电机完全不转</td><td>TP6 是否为 0（跳线帽没插或电位器在最低）；TP7 是否能升到 2 V 以上；Q5 方向；J2 是否接好；D4 是否装反（装反会短路电池，保险丝发烫）。</td></tr>
+      <tr><td>转速忽快忽慢</td><td>调 RV3；检查 C10、C8、C7 是否焊牢；编码器线离电机线远一点，电机上并 104 电容。</td></tr>
+      <tr><td>1 m/s 那档速度上不去，TP7 顶在最高值不动</td><td>TP7 顶到头只说明调节器已经输出到上限，原因要再量两处。Q5 的 D–S 压降小于 0.3 V：MOS 管已经全开，是电池电量低（两节低于 7.4 V 就充电）或轮子、齿轮卡滞。D–S 压降还很大：是栅极电压不够（LM358 最高只能输出到约 3.2–3.5 V），检查 TP2 是否偏低、Q5 是否是 IRLZ44N（不是 IRFZ44N）。</td></tr>
+      <tr><td>Q5 很烫</td><td>这是线性调速，Q5 正常行驶也会发热，低速档更明显。先确认散热片装好；再量功耗（D–S 压降 × 电流），超过约 1.5 W 就换大一点的散热片。电流明显超过 0.5 A 时，再查电机是否卡住或电机线短路。</td></tr>
+    </table></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<!--DATA-->
+<!--SCRIPT-->
