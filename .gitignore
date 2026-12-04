@@ -1,0 +1,15 @@
+# 控制板脚本生成的中间文件（build.js 输出）
+控制板/生成脚本/wiring_artifact.html
+控制板/生成脚本/wiring_full.html
+node_modules/
+
+# FreeCAD 备份和 build_parts.py 的默认输出
+*.FCStd1
+*.FCBak
+carparts_out/
+__pycache__/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
