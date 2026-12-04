@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="闭环信号流：设定值进入PI调节，推动MOS管控制电机；编码器测转速，经单稳态和低通滤波变成反馈电压，回到PI调节和设定值比较">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f4d35e"/></marker></defs>
+<rect width="960" height="430" rx="14" fill="#0f5a3a"/>
+<g fill="none" stroke="#f4d35e" stroke-width="3" marker-end="url(#ah)">
+<path stroke-dasharray="7 9" d="M210 100H262"/><path stroke-dasharray="7 9" d="M450 100H502"/><path stroke-dasharray="7 9" d="M690 100H742"/>
+<path stroke-dasharray="7 9" d="M840 140V222"/><path stroke-dasharray="7 9" d="M750 270H698"/><path stroke-dasharray="7 9" d="M510 270H458"/>
+<path stroke-dasharray="7 9" d="M360 230V148"/>
+</g>
+<g font-size="13" fill="#f4d35e" text-anchor="middle">
+<text x="236" y="88">目标</text><text x="476" y="88">栅压</text><text x="716" y="88">电流</text>
+<text x="868" y="186" text-anchor="start">转动</text><text x="724" y="292">脉冲</text><text x="484" y="292">定宽</text>
+<text x="372" y="194" text-anchor="start">FB 实际</text>
+</g>
+<g font-size="15" text-anchor="middle">
+<g><rect x="30" y="60" width="180" height="80" rx="10" fill="#0b4530" stroke="#c9d3cf"/><text x="120" y="94" fill="#fff" font-weight="700">① 设定值 SET</text><text x="120" y="118" fill="#b9d3c4" font-size="13">JP1 选档 · RV1/RV2 调</text></g>
+<g><rect x="270" y="60" width="180" height="80" rx="10" fill="#cf1d2c" stroke="#fff"/><text x="360" y="94" fill="#fff" font-weight="700">② PI 调节</text><text x="360" y="118" fill="#ffe0e2" font-size="13">LM358 A 组 · 比较+补偿</text></g>
+<g><rect x="510" y="60" width="180" height="80" rx="10" fill="#0b4530" stroke="#c9d3cf"/><text x="600" y="94" fill="#fff" font-weight="700">③ MOS 管 Q5</text><text x="600" y="118" fill="#b9d3c4" font-size="13">IRLZ44N · 当"阀门"</text></g>
+<g><rect x="750" y="60" width="180" height="80" rx="10" fill="#0b4530" stroke="#c9d3cf"/><text x="840" y="94" fill="#fff" font-weight="700">④ N20 电机+轮子</text><text x="840" y="118" fill="#b9d3c4" font-size="13">减速比 30 · 轮径 43 mm</text></g>
+<g><rect x="750" y="230" width="180" height="80" rx="10" fill="#0b4530" stroke="#c9d3cf"/><text x="840" y="264" fill="#fff" font-weight="700">⑤ 霍尔编码器</text><text x="840" y="288" fill="#b9d3c4" font-size="13">转一圈出 7 个脉冲</text></g>
+<g><rect x="510" y="230" width="180" height="80" rx="10" fill="#0b4530" stroke="#c9d3cf"/><text x="600" y="264" fill="#fff" font-weight="700">⑥ 单稳态 Q2 Q3</text><text x="600" y="288" fill="#b9d3c4" font-size="13">每个脉冲变成 165 µs 宽</text></g>
+<g><rect x="270" y="230" width="180" height="80" rx="10" fill="#0b4530" stroke="#c9d3cf"/><text x="360" y="264" fill="#fff" font-weight="700">⑦ 低通滤波</text><text x="360" y="288" fill="#b9d3c4" font-size="13">LM358 B 组 · 平均成直流</text></g>
+</g>
+<rect x="30" y="350" width="900" height="58" rx="10" fill="none" stroke="#c9d3cf" stroke-dasharray="4 4"/>
+<text x="480" y="376" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">供电：两节 18650（7.4 V）→ 保险丝 + 开关 → 电机直接用 7.4 V</text>
+<text x="480" y="398" text-anchor="middle" fill="#b9d3c4" font-size="13">稳压管 + Q1 做出 5 V 基准，供给 ① 设定值、⑤ 编码器、⑥ 脉冲高度、运放</text>
+</svg>
