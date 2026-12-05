@@ -10,7 +10,19 @@ The speed loop is built entirely from op-amps and transistors: **no microcontrol
 
 ## Results
 
-Time over the 5 m timed section:
+On-site evaluation, 5 December 2026:
+
+| Test | Requirement | Result | Score |
+|---|---|---|---|
+| 1. Vehicle limits | Width ≤ 17 cm, height 3–10 cm, mass ≤ 500 g, payload ≥ 200 g | Size and mass within limits | 5 / 5 |
+| 2. Speed selection | Two speeds by jumper or switch: V1 = 0.5 m/s, V2 = 1 m/s | Both speeds reached, selected with jumper JP1 | 15 / 15 |
+| 3. Constant speed | Run the full track at V1 with about 100 g payload | Completed with 100 g | 20 / 20 |
+| 4. Speed accuracy | Average speed over the 5 m timed section in test 3, ranked by error | Recorded 10.09 (10.09 s over 5 m, about 0.496 m/s, 0.9% slow) | Ranked; not scored yet |
+| 5. Heading control | Car drives in a straight line | Drives straight | 20 / 20 |
+
+All 60 points scored so far were awarded; the 40-point accuracy test is scored once every team has run.
+
+Pre-contest bench test, time over the 5 m timed section (no payload):
 
 | Mode | Target | Measured time | Measured speed | Error |
 |---|---|---|---|---|
